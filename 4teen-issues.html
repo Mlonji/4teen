@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>4TEEN Magazine – All Issues</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ════════════════════════════════════════
+       THEME VARIABLES
+    ════════════════════════════════════════ */
+    :root,
+    [data-theme="light"] {
+      --red: #E8130A;
+      --bg:           #ffffff;
+      --bg-alt:       #f5f5f5;
+      --fg:           #0a0a0a;
+      --fg-muted:     #555555;
+      --border:       #e0e0e0;
+      --border-strong:#0a0a0a;
+      --card-bg:      #ffffff;
+      --input-bg:     #ffffff;
+      --btn-bg:       #0a0a0a;
+      --btn-fg:       #ffffff;
+      --hero-bg:      #0a0a0a;
+      --hero-fg:      #ffffff;
+    }
+    [data-theme="dark"] {
+      --red: #FF2D23;
+      --bg:           #0a0a0a;
+      --bg-alt:       #141414;
+      --fg:           #f0f0f0;
+      --fg-muted:     #999999;
+      --border:       #2a2a2a;
+      --border-strong:#f0f0f0;
+      --card-bg:      #141414;
+      --input-bg:     #1e1e1e;
+      --btn-bg:       #f0f0f0;
+      --btn-fg:       #0a0a0a;
+      --hero-bg:      #000000;
+      --hero-fg:      #f0f0f0;
+    }
+
+    /* ════════════════════════════════════════
+       BASE
+    ════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg); color: var(--fg);
+      overflow-x: hidden;
+      transition: background .35s ease, color .35s ease;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ════════════════════════════════════════
+       THEME TOGGLE BUTTON
+    ════════════════════════════════════════ */
+    .theme-toggle {
+      position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--btn-bg); color: var(--btn-fg);
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,.25);
+      transition: background .3s, color .3s, transform .2s, box-shadow .3s;
+    }
+    .theme-toggle:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(0,0,0,.35); }
+
+    /* ════════════════════════════════════════
+       TOP BAR
+    ════════════════════════════════════════ */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 40px;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      transition: background .35s, border-color .35s;
+    }
+    .topbar .socials a { margin-right: 14px; font-size: 15px; color: var(--fg); transition: color .2s; }
+    .topbar .socials a:hover { color: var(--red); }
+    .topbar .logo { font-weight: 900; font-size: 38px; letter-spacing: 2px; text-align: center; line-height: 1; color: var(--fg); }
+    .topbar .logo span { color: var(--red); }
+    .topbar .logo small { display: block; font-weight: 700; font-size: 11px; letter-spacing: 6px; color: var(--fg); }
+    .topbar .right { display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 13px; letter-spacing: 1px; color: var(--fg); }
+
+    /* ════════════════════════════════════════
+       NAV
+    ════════════════════════════════════════ */
+    nav.main-nav {
+      display: flex; align-items: center; justify-content: center;
+      gap: 40px; padding: 14px 40px;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      transition: background .35s, border-color .35s;
+    }
+    nav.main-nav a {
+      font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--fg); position: relative; padding-bottom: 4px; transition: color .2s;
+    }
+    nav.main-nav a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--red); transition: width .3s;
+    }
+    nav.main-nav a:hover::after, nav.main-nav a.active::after { width: 100%; }
+    nav.main-nav a.active { color: var(--red); }
+
+    /* ════════════════════════════════════════
+       HERO BANNER
+    ════════════════════════════════════════ */
+    .issues-hero {
+      background: var(--hero-bg);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 60px 60px 0; overflow: hidden; min-height: 320px; position: relative;
+      transition: background .35s;
+    }
+    .issues-hero .hero-text { max-width: 480px; z-index: 2; }
+    .issues-hero .hero-text .label {
+      font-weight: 700; font-size: 12px; letter-spacing: 3px; color: var(--red);
+      text-transform: uppercase; margin-bottom: 14px;
+    }
+    .issues-hero .hero-text h1 {
+      font-weight: 900; font-size: clamp(42px, 6vw, 72px);
+      color: var(--hero-fg); line-height: .95; margin-bottom: 20px;
+    }
+    .issues-hero .hero-text p { font-size: 15px; color: rgba(255,255,255,.6); line-height: 1.7; }
+    [data-theme="light"] .issues-hero .hero-text p { color: rgba(255,255,255,.65); }
+
+    /* Stacked magazines */
+    .issues-hero .magazines { position: relative; width: 420px; flex-shrink: 0; height: 260px; align-self: flex-end; }
+    .mag-stack { position: absolute; bottom: 0; right: 0; width: 100%; height: 100%; }
+    .mag-cover {
+      position: absolute; bottom: 0;
+      border: 2px solid rgba(255,255,255,.1);
+      box-shadow: -8px -8px 24px rgba(0,0,0,.6);
+      overflow: hidden; transition: transform .4s;
+    }
+    .mag-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mag-cover:nth-child(1) { width: 100px; height: 140px; right: 280px; transform: rotate(-18deg); }
+    .mag-cover:nth-child(2) { width: 110px; height: 154px; right: 210px; transform: rotate(-10deg); }
+    .mag-cover:nth-child(3) { width: 120px; height: 168px; right: 135px; transform: rotate(-4deg); }
+    .mag-cover:nth-child(4) { width: 180px; height: 240px; right: 0; }
+    .mag-cover:nth-child(4) .mag-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.85));
+      padding: 30px 12px 12px;
+      font-weight: 900; font-size: 20px; color: #fff;
+    }
+    .mag-cover:nth-child(4) .issue-badge {
+      position: absolute; top: 10px; right: 10px;
+      font-weight: 700; font-size: 10px; color: var(--red); letter-spacing: 1px;
+    }
+
+    /* ════════════════════════════════════════
+       FILTER BAR
+    ════════════════════════════════════════ */
+    .filter-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 60px; border-bottom: 1px solid var(--border);
+      background: var(--bg); transition: background .35s, border-color .35s;
+    }
+    .filter-bar .filter-left { display: flex; align-items: center; gap: 24px; }
+    .filter-label { font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--fg-muted); }
+    .filter-years { display: flex; gap: 6px; }
+    .filter-btn {
+      font-weight: 700; font-size: 13px; letter-spacing: 1px;
+      padding: 6px 14px; border: none; background: transparent;
+      cursor: pointer; color: var(--fg); transition: color .2s;
+    }
+    .filter-btn.active, .filter-btn:hover { color: var(--red); }
+    .sort-right { display: flex; align-items: center; gap: 10px; }
+    .sort-select {
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 13px;
+      border: none; outline: none; cursor: pointer;
+      background: transparent; color: var(--fg); letter-spacing: 1px;
+     appearance: none; -webkit-appearance: none;}
+
+    /* ════════════════════════════════════════
+       ISSUES GRID
+    ════════════════════════════════════════ */
+    .issues-grid { padding: 50px 60px; background: var(--bg); transition: background .35s; }
+
+    .issue-card { cursor: pointer; }
+    .issue-card .cover-wrap {
+      position: relative; overflow: hidden;
+      aspect-ratio: 3/4; margin-bottom: 16px;
+    }
+    .issue-card .cover-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block; transition: transform .5s ease;
+    }
+    .issue-card:hover .cover-wrap img { transform: scale(1.04); }
+    .issue-card .cover-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,.1) 0%, rgba(0,0,0,.7) 100%);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 16px;
+    }
+    .cover-overlay .mag-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .cover-overlay .mag-logo { font-weight: 900; font-size: 28px; color: #fff; line-height: 1; }
+    .cover-overlay .mag-logo span { color: var(--red); }
+    .cover-overlay .mag-logo small { display: block; font-weight: 700; font-size: 7px; letter-spacing: 4px; color: rgba(255,255,255,.7); }
+    .cover-overlay .issue-num { font-weight: 700; font-size: 11px; color: #fff; letter-spacing: 2px; text-align: right; line-height: 1.3; }
+    .cover-overlay .issue-num span { display: block; font-size: 22px; font-weight: 900; color: #fff; }
+    .cover-overlay .mag-categories { font-weight: 600; font-size: 11px; color: rgba(255,255,255,.75); line-height: 1.8; letter-spacing: 1px; text-transform: uppercase; }
+    .cover-overlay .issue-title-overlay { font-weight: 900; font-size: clamp(20px, 3vw, 30px); color: #fff; line-height: 1; margin-bottom: 4px; }
+    .cover-overlay .issue-tagline { font-size: 11px; color: rgba(255,255,255,.65); letter-spacing: 1px; text-transform: uppercase; }
+
+    .issue-card .issue-num-label { font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--red); }
+    .issue-card .issue-title { font-weight: 900; font-size: 28px; letter-spacing: 1px; margin: 4px 0 8px; color: var(--fg); }
+    .issue-card .issue-desc { font-size: 14px; color: var(--fg-muted); line-height: 1.6; margin-bottom: 16px; }
+    .issue-card .issue-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 12px; border-top: 1px solid var(--border);
+      font-weight: 600; font-size: 13px; color: var(--fg-muted); letter-spacing: 1px;
+      transition: border-color .35s;
+    }
+    .read-issue {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 700; font-size: 12px; letter-spacing: 2px; color: var(--fg); text-transform: uppercase;
+      transition: gap .2s, color .2s;
+    }
+    .read-issue:hover { gap: 14px; color: var(--red); }
+
+    /* ════════════════════════════════════════
+       LOAD MORE
+    ════════════════════════════════════════ */
+    .load-more-wrap { padding: 10px 60px 60px; text-align: center; background: var(--bg); transition: background .35s; }
+    .btn-load {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1.5px solid var(--border-strong); padding: 14px 36px; color: var(--fg);
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 2px;
+      text-transform: uppercase; cursor: pointer; background: transparent;
+      transition: background .2s, color .2s, border-color .35s;
+    }
+    .btn-load:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+    /* ════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════ */
+    footer { padding: 60px 60px 30px; border-top: 2px solid var(--border-strong); background: var(--bg); transition: background .35s, border-color .35s; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-brand .logo { font-weight: 900; font-size: 34px; color: var(--fg); }
+    .footer-brand .logo span { color: var(--red); }
+    .footer-brand small { display: block; font-weight: 700; font-size: 10px; letter-spacing: 5px; margin-bottom: 14px; color: var(--fg); }
+    .footer-brand p { font-size: 13px; color: var(--fg-muted); line-height: 1.7; }
+    .footer-col h4 { font-weight: 700; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; color: var(--fg); }
+    .footer-col a { display: block; font-size: 13px; color: var(--fg-muted); margin-bottom: 8px; transition: color .2s; }
+    .footer-col a:hover { color: var(--red); }
+    .footer-socials { display: flex; gap: 16px; margin-top: 16px; }
+    .footer-socials a { font-size: 16px; color: var(--fg); transition: color .2s; }
+    .footer-socials a:hover { color: var(--red); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 20px; border-top: 1px solid var(--border);
+      font-weight: 700; font-size: 12px; color: var(--fg-muted); transition: border-color .35s;
+    }
+    .footer-bottom .highlight { color: var(--red); }
+
+    /* ════════════════════════════════════════
+       ANIMATIONS
+    ════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .issues-hero .hero-text h1 { animation: fadeUp .7s ease both; }
+    .issues-hero .hero-text p  { animation: fadeUp .7s .15s ease both; }
+    .issue-card.hidden { display: none; }
+
+    /* ════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════ */
+    @media (max-width: 992px) {
+      .topbar, nav.main-nav, .issues-hero, .filter-bar, .issues-grid, .load-more-wrap, footer { padding-left: 20px; padding-right: 20px; }
+      nav.main-nav { gap: 16px; flex-wrap: wrap; }
+      .issues-hero { flex-direction: column; padding-bottom: 30px; }
+      .issues-hero .magazines { width: 100%; height: 200px; margin-top: 30px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 576px) {
+      .topbar .logo { font-size: 26px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .filter-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .theme-toggle { bottom: 20px; right: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════ THEME TOGGLE ═══════ -->
+<button class="theme-toggle" id="themeToggle" title="Toggle dark / light mode">
+  <i class="fas fa-moon" id="themeIcon"></i>
+</button>
+
+<!-- ═══════ TOP BAR ═══════ -->
+<header class="topbar">
+  <div class="socials">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-x-twitter"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="far fa-envelope"></i></a>
+  </div>
+  <div class="logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+  <div class="right">
+    <span><i class="fas fa-location-dot" style="color:var(--red)"></i> DAR ES SALAAM, TANZANIA</span>
+    <a href="#"><i class="fas fa-search"></i></a>
+  </div>
+</header>
+
+<!-- ═══════ NAV ═══════ -->
+<nav class="main-nav">
+  <a href="4teen-magazine.html">HOME</a>
+  <a href="4teen-stories.html">STORIES</a>
+  <a href="4teen-music.html">MUSIC</a>
+  <a href="4teen-culture.html">CULTURE</a>
+  <a href="4teen-art.html">ART</a>
+  <a href="4teen-photography.html">PHOTOGRAPHY</a>
+  <a href="4teen-quickinterview.html">QUICK INTERVIEWS</a>
+  <a href="4teen-issues.html" class="active">ISSUES</a>
+  <a href="4teen-about.html">ABOUT</a>
+  <a href="4teen-shop.html">SHOP</a>
+</nav>
+
+<!-- ═══════ HERO BANNER ═══════ -->
+<section class="issues-hero">
+  <div class="hero-text">
+    <div class="label">ALL ISSUES</div>
+    <h1>OUR JOURNEY.<br>OUR STORIES.</h1>
+    <p>Explore every issue of 4TEEN Magazine.<br>Stories that capture culture, creativity and the youth.</p>
+  </div>
+  <div class="magazines">
+    <div class="mag-stack">
+      <div class="mag-cover"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=300&q=80" alt="Issue"/></div>
+      <div class="mag-cover"><img src="https://images.unsplash.com/photo-1502982720700-bfff97f2ecac?w=300&q=80" alt="Issue"/></div>
+      <div class="mag-cover"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=300&q=80" alt="Issue"/></div>
+      <div class="mag-cover">
+        <img src="https://images.unsplash.com/photo-1584999734482-0361aecad844?w=300&q=80" alt="Issue 01"/>
+        <div class="issue-badge">ISSUE 01</div>
+        <div class="mag-label">THE IDENTITY</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FILTER BAR ═══════ -->
+<div class="filter-bar">
+  <div class="filter-left">
+    <span class="filter-label">FILTER BY YEAR:</span>
+    <div class="filter-years">
+      <button class="filter-btn active" data-year="all">ALL</button>
+      <button class="filter-btn" data-year="2024">2024</button>
+      <button class="filter-btn" data-year="2023">2023</button>
+      <button class="filter-btn" data-year="2022">2022</button>
+    </div>
+  </div>
+  <div class="sort-right">
+    <span class="filter-label">SORT BY:</span>
+    <select class="sort-select" id="sortSelect">
+      <option value="latest">LATEST</option>
+      <option value="oldest">OLDEST</option>
+    </select>
+  </div>
+</div>
+
+<!-- ═══════ ISSUES GRID ═══════ -->
+<section class="issues-grid">
+  <div class="row g-4" id="issuesGrid">
+
+    <div class="col-lg-4 col-md-6 issue-card" data-year="2024" data-index="1">
+      <div class="cover-wrap">
+        <img src="https://images.unsplash.com/photo-1584999734482-0361aecad844?w=600&q=80" alt="Issue 01"/>
+        <div class="cover-overlay">
+          <div class="mag-header">
+            <div class="mag-logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+            <div class="issue-num">ISSUE<span>01</span></div>
+          </div>
+          <div class="mag-categories">Fashion<br>Art<br>Culture<br>Music</div>
+          <div>
+            <div class="issue-title-overlay">THE IDENTITY</div>
+            <div class="issue-tagline">Be bold. Be You. Be Culture.</div>
+          </div>
+        </div>
+      </div>
+      <div class="issue-num-label">ISSUE 01</div>
+      <div class="issue-title">THE IDENTITY</div>
+      <p class="issue-desc">Exploring self, expression and the new generation defining culture.</p>
+      <div class="issue-meta">
+        <span>MAY – AUG 2024</span>
+        <a href="#" class="read-issue">READ ISSUE <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 issue-card" data-year="2024" data-index="2">
+      <div class="cover-wrap">
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80" alt="Issue 02"/>
+        <div class="cover-overlay" style="background:linear-gradient(to bottom,rgba(60,30,10,.3),rgba(40,20,5,.85))">
+          <div class="mag-header">
+            <div class="mag-logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+            <div class="issue-num">ISSUE<span>02</span></div>
+          </div>
+          <div class="mag-categories">Fashion<br>Music<br>Culture<br>Art</div>
+          <div>
+            <div class="issue-title-overlay">ROOTS &amp; FUTURE</div>
+            <div class="issue-tagline">Honoring where we come from. Creating where we're going.</div>
+          </div>
+        </div>
+      </div>
+      <div class="issue-num-label">ISSUE 02</div>
+      <div class="issue-title">ROOTS &amp; FUTURE</div>
+      <p class="issue-desc">Honoring our heritage while building the future of African creativity.</p>
+      <div class="issue-meta">
+        <span>FEB – APR 2024</span>
+        <a href="#" class="read-issue">READ ISSUE <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 issue-card" data-year="2023" data-index="3">
+      <div class="cover-wrap">
+        <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=600&q=80" alt="Issue 03"/>
+        <div class="cover-overlay">
+          <div class="mag-header">
+            <div class="mag-logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+            <div class="issue-num">ISSUE<span>03</span></div>
+          </div>
+          <div class="mag-categories">Fashion<br>Art<br>Culture<br>Photography</div>
+          <div>
+            <div class="issue-title-overlay">THE MOVEMENT</div>
+            <div class="issue-tagline">Youth. Culture. Power. Purpose. Progress.</div>
+          </div>
+        </div>
+      </div>
+      <div class="issue-num-label">ISSUE 03</div>
+      <div class="issue-title">THE MOVEMENT</div>
+      <p class="issue-desc">The voices, movements and moments shaping our generation.</p>
+      <div class="issue-meta">
+        <span>NOV 2023 – JAN 2024</span>
+        <a href="#" class="read-issue">READ ISSUE <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 issue-card" data-year="2023" data-index="4">
+      <div class="cover-wrap">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600&q=80" alt="Issue 04"/>
+        <div class="cover-overlay" style="background:linear-gradient(to bottom,rgba(180,10,5,.25),rgba(140,8,4,.85))">
+          <div class="mag-header">
+            <div class="mag-logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+            <div class="issue-num">ISSUE<span>04</span></div>
+          </div>
+          <div class="mag-categories">Fashion<br>Music<br>Art<br>Culture</div>
+          <div>
+            <div class="issue-title-overlay">BOLD EXPRESSIONS</div>
+            <div class="issue-tagline">Styles. Sounds. Stories. No Limits.</div>
+          </div>
+        </div>
+      </div>
+      <div class="issue-num-label">ISSUE 04</div>
+      <div class="issue-title">BOLD EXPRESSIONS</div>
+      <p class="issue-desc">Celebrating bold style, fearless creativity and raw expression.</p>
+      <div class="issue-meta">
+        <span>AUG – OCT 2023</span>
+        <a href="#" class="read-issue">READ ISSUE <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 issue-card" data-year="2023" data-index="5">
+      <div class="cover-wrap">
+        <img src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?w=600&q=80" alt="Issue 05"/>
+        <div class="cover-overlay">
+          <div class="mag-header">
+            <div class="mag-logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+            <div class="issue-num">ISSUE<span>05</span></div>
+          </div>
+          <div class="mag-categories">Music<br>Culture<br>Photography<br>Art</div>
+          <div>
+            <div class="issue-title-overlay">SOUND OF A GENERATION</div>
+            <div class="issue-tagline">The Beats. The Bars. The Future.</div>
+          </div>
+        </div>
+      </div>
+      <div class="issue-num-label">ISSUE 05</div>
+      <div class="issue-title">SOUND OF A GENERATION</div>
+      <p class="issue-desc">A deep dive into the music driving Africa forward.</p>
+      <div class="issue-meta">
+        <span>MAY – JUL 2023</span>
+        <a href="#" class="read-issue">READ ISSUE <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 issue-card" data-year="2023" data-index="6">
+      <div class="cover-wrap">
+        <img src="https://images.unsplash.com/photo-1502982720700-bfff97f2ecac?w=600&q=80" alt="Issue 06"/>
+        <div class="cover-overlay">
+          <div class="mag-header">
+            <div class="mag-logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+            <div class="issue-num">ISSUE<span>06</span></div>
+          </div>
+          <div class="mag-categories">Photography<br>Art<br>Culture<br>Lifestyle</div>
+          <div>
+            <div class="issue-title-overlay">THROUGH OUR LENS</div>
+            <div class="issue-tagline">Capturing real life. Telling our stories.</div>
+          </div>
+        </div>
+      </div>
+      <div class="issue-num-label">ISSUE 06</div>
+      <div class="issue-title">THROUGH OUR LENS</div>
+      <p class="issue-desc">The storytellers showing the world life from our perspective.</p>
+      <div class="issue-meta">
+        <span>FEB – APR 2023</span>
+        <a href="#" class="read-issue">READ ISSUE <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 issue-card hidden" data-year="2022" data-index="7">
+      <div class="cover-wrap">
+        <img src="https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=600&q=80" alt="Issue 07"/>
+        <div class="cover-overlay">
+          <div class="mag-header">
+            <div class="mag-logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+            <div class="issue-num">ISSUE<span>07</span></div>
+          </div>
+          <div class="mag-categories">Art<br>Music<br>Fashion<br>Culture</div>
+          <div>
+            <div class="issue-title-overlay">NEW HORIZONS</div>
+            <div class="issue-tagline">Africa's Next Chapter Begins Here.</div>
+          </div>
+        </div>
+      </div>
+      <div class="issue-num-label">ISSUE 07</div>
+      <div class="issue-title">NEW HORIZONS</div>
+      <p class="issue-desc">Charting Africa's next creative frontier with bold new voices.</p>
+      <div class="issue-meta">
+        <span>NOV – DEC 2022</span>
+        <a href="#" class="read-issue">READ ISSUE <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 issue-card hidden" data-year="2022" data-index="8">
+      <div class="cover-wrap">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80" alt="Issue 08"/>
+        <div class="cover-overlay">
+          <div class="mag-header">
+            <div class="mag-logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+            <div class="issue-num">ISSUE<span>08</span></div>
+          </div>
+          <div class="mag-categories">Culture<br>Art<br>Fashion<br>Lifestyle</div>
+          <div>
+            <div class="issue-title-overlay">LEADERS OF TOMORROW</div>
+            <div class="issue-tagline">The Youth Driving Change.</div>
+          </div>
+        </div>
+      </div>
+      <div class="issue-num-label">ISSUE 08</div>
+      <div class="issue-title">LEADERS OF TOMORROW</div>
+      <p class="issue-desc">Profiling the young innovators and creators reshaping Africa.</p>
+      <div class="issue-meta">
+        <span>AUG – OCT 2022</span>
+        <a href="#" class="read-issue">READ ISSUE <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 issue-card hidden" data-year="2022" data-index="9">
+      <div class="cover-wrap">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80" alt="Issue 09"/>
+        <div class="cover-overlay">
+          <div class="mag-header">
+            <div class="mag-logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+            <div class="issue-num">ISSUE<span>09</span></div>
+          </div>
+          <div class="mag-categories">Music<br>Culture<br>Art<br>Fashion</div>
+          <div>
+            <div class="issue-title-overlay">FREQUENCY</div>
+            <div class="issue-tagline">Tuning Into African Sound.</div>
+          </div>
+        </div>
+      </div>
+      <div class="issue-num-label">ISSUE 09</div>
+      <div class="issue-title">FREQUENCY</div>
+      <p class="issue-desc">Exploring the rhythms and frequencies shaping African youth culture.</p>
+      <div class="issue-meta">
+        <span>MAY – JUL 2022</span>
+        <a href="#" class="read-issue">READ ISSUE <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ LOAD MORE ═══════ -->
+<div class="load-more-wrap">
+  <button class="btn-load" id="loadMoreBtn">LOAD MORE ISSUES <i class="fas fa-arrow-down"></i></button>
+</div>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+      <p>A platform for African youth culture, creativity, and bold expression.<br>Based in Tanzania.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="4teen-stories.html">Stories</a><a href="#">Music</a><a href="#">Culture</a>
+      <a href="#">Art</a><a href="#">Photography</a><a href="#">Quick Interviews</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="#">About Us</a><a href="#">Our Team</a>
+      <a href="#">Submissions</a><a href="#">Advertise</a><a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Shop</a><a href="#">FAQs</a>
+      <a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="far fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 4TEEN Magazine. All Rights Reserved.</span>
+    <span>Made in <span class="highlight">Tanzania</span>. For the World.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  /* ── Theme Toggle ── */
+  const html      = document.documentElement;
+  const toggleBtn = document.getElementById('themeToggle');
+  const icon      = document.getElementById('themeIcon');
+
+  function applyTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    localStorage.setItem('4teen-theme', theme);
+  }
+
+  applyTheme(localStorage.getItem('4teen-theme') || 'light');
+
+  toggleBtn.addEventListener('click', () => {
+    applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  /* ── Filter by Year ── */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const allCards   = document.querySelectorAll('.issue-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const year = btn.dataset.year;
+      allCards.forEach(card => {
+        if (card.classList.contains('hidden')) return;
+        card.style.display = (year === 'all' || card.dataset.year === year) ? '' : 'none';
+      });
+    });
+  });
+
+  /* ── Sort ── */
+  document.getElementById('sortSelect').addEventListener('change', function() {
+    const grid  = document.getElementById('issuesGrid');
+    const cards = [...grid.querySelectorAll('.issue-card:not(.hidden)')];
+    cards.sort((a, b) => {
+      const ai = parseInt(a.dataset.index), bi = parseInt(b.dataset.index);
+      return this.value === 'latest' ? ai - bi : bi - ai;
+    });
+    cards.forEach(c => grid.appendChild(c));
+  });
+
+  /* ── Load More ── */
+  const loadBtn = document.getElementById('loadMoreBtn');
+  loadBtn.addEventListener('click', () => {
+    const hidden = document.querySelectorAll('.issue-card.hidden');
+    hidden.forEach((card, i) => {
+      if (i < 3) {
+        card.classList.remove('hidden');
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(24px)';
+        requestAnimationFrame(() => {
+          card.style.transition = 'opacity .5s ease, transform .5s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        });
+      }
+    });
+    if (!document.querySelector('.issue-card.hidden')) loadBtn.style.display = 'none';
+  });
+
+  /* ── Scroll Reveal ── */
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+
+  allCards.forEach(card => {
+    if (!card.classList.contains('hidden')) {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(28px)';
+      card.style.transition = 'opacity .55s ease, transform .55s ease';
+      revealObs.observe(card);
+    }
+  });
+</script>
+</body>
+</html>

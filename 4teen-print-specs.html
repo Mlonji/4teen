@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>4TEEN Magazine – Print Ad Specifications</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root,[data-theme="light"]{
+      --red:#E8130A; --bg:#ffffff; --bg-alt:#f5f5f5; --bg-dark:#0a0a0a;
+      --fg:#0a0a0a; --fg-muted:#666666; --border:#e0e0e0; --border-strong:#0a0a0a;
+      --card-bg:#ffffff; --hero-bg:#f0ece8; --spec-bg:#f9f9f9;
+      --table-head:#0a0a0a; --table-head-fg:#ffffff; --table-alt:#f5f5f5;
+      --tag-bg:#f0f0f0; --tag-fg:#0a0a0a; --nl-bg:#f5f5f5;
+    }
+    [data-theme="dark"]{
+      --red:#FF2D23; --bg:#0a0a0a; --bg-alt:#141414; --bg-dark:#000000;
+      --fg:#f0f0f0; --fg-muted:#999999; --border:#2a2a2a; --border-strong:#f0f0f0;
+      --card-bg:#141414; --hero-bg:#111111; --spec-bg:#111111;
+      --table-head:#f0f0f0; --table-head-fg:#0a0a0a; --table-alt:#1a1a1a;
+      --tag-bg:#222222; --tag-fg:#f0f0f0; --nl-bg:#141414;
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;transition:background .35s,color .35s;}
+    a{text-decoration:none;color:inherit;}
+    img{display:block;width:100%;}
+
+    /* THEME TOGGLE */
+    .theme-toggle{position:fixed;bottom:30px;right:30px;z-index:9999;width:52px;height:52px;border-radius:50%;background:var(--bg-dark);color:#fff;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.3);transition:background .3s,color .3s,transform .2s;}
+    [data-theme="dark"] .theme-toggle{background:#f0f0f0;color:#0a0a0a;}
+    .theme-toggle:hover{transform:scale(1.1);}
+
+    /* TOP BAR */
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 40px;background:var(--bg);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s;}
+    .topbar .socials a{margin-right:14px;font-size:15px;color:var(--fg);transition:color .2s;}
+    .topbar .socials a:hover{color:var(--red);}
+    .topbar .logo{font-weight:900;font-size:38px;letter-spacing:2px;text-align:center;line-height:1;color:var(--fg);}
+    .topbar .logo span{color:var(--red);}
+    .topbar .logo small{display:block;font-weight:700;font-size:11px;letter-spacing:6px;color:var(--fg);}
+    .topbar .right{display:flex;align-items:center;gap:16px;font-weight:600;font-size:13px;color:var(--fg);}
+
+    /* NAV */
+    nav.main-nav{display:flex;align-items:center;justify-content:center;gap:40px;padding:14px 40px;background:var(--bg);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s;}
+    nav.main-nav a{font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--fg);position:relative;padding-bottom:4px;transition:color .2s;}
+    nav.main-nav a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--red);transition:width .3s;}
+    nav.main-nav a:hover::after{width:100%;}
+    nav.main-nav a.active{color:var(--red);}
+    nav.main-nav a.active::after{width:100%;}
+
+    /* BREADCRUMB */
+    .breadcrumb-bar{display:flex;align-items:center;gap:8px;padding:16px 60px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--fg-muted);background:var(--bg);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s;}
+    .breadcrumb-bar a{color:var(--fg-muted);transition:color .2s;}
+    .breadcrumb-bar a:hover{color:var(--red);}
+    .breadcrumb-bar .sep{font-size:10px;}
+    .breadcrumb-bar .crumb-active{color:var(--red);}
+
+    /* HERO BANNER */
+    .hero-banner{background:var(--bg-dark);padding:64px 60px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;overflow:hidden;transition:background .35s;}
+    [data-theme="dark"] .hero-banner{background:#000;}
+    .hero-banner::before{content:'PRINT';position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-weight:900;font-size:160px;color:rgba(255,255,255,.04);line-height:1;pointer-events:none;letter-spacing:-4px;}
+    .hero-left{}
+    .back-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:24px;transition:color .2s;}
+    .back-link:hover{color:var(--red);}
+    .hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(232,19,10,.15);border:1px solid rgba(232,19,10,.3);padding:6px 14px;margin-bottom:18px;}
+    .hero-pill span{font-weight:700;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);}
+    .hero-banner h1{font-weight:900;font-size:clamp(36px,5vw,64px);line-height:.9;color:#fff;margin-bottom:20px;}
+    .hero-banner p{font-size:15px;color:rgba(255,255,255,.6);line-height:1.75;margin-bottom:32px;}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+    .btn-download{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:13px 22px;border:none;cursor:pointer;transition:background .2s;}
+    .btn-download:hover{background:#c0100a;}
+    .btn-contact{display:inline-flex;align-items:center;gap:10px;background:transparent;color:#fff;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:12px 22px;border:1.5px solid rgba(255,255,255,.3);cursor:pointer;transition:border-color .2s,color .2s;}
+    .btn-contact:hover{border-color:#fff;color:#fff;}
+
+    /* Hero right – magazine mockup visual */
+    .hero-right{display:flex;align-items:center;justify-content:center;gap:16px;}
+    .mag-mockup{background:var(--bg);border:1px solid rgba(255,255,255,.1);position:relative;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);}
+    .mag-mockup img{width:100%;height:100%;object-fit:cover;}
+    .mag-label-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:rgba(0,0,0,.45);}
+    .mag-label-overlay .ml-badge{background:var(--red);color:#fff;font-weight:700;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;}
+    .mag-label-overlay .ml-title{font-weight:900;font-size:13px;color:#fff;letter-spacing:1px;text-transform:uppercase;text-align:center;}
+    .mag-label-overlay .ml-size{font-size:10px;color:rgba(255,255,255,.6);letter-spacing:1px;}
+
+    /* AD FORMAT CARDS */
+    .formats-section{padding:64px 60px;background:var(--bg);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s;}
+    .section-label{font-weight:700;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+    .section-title{font-weight:900;font-size:clamp(22px,3vw,36px);color:var(--fg);margin-bottom:4px;}
+    .section-divider{width:52px;height:3px;background:var(--red);margin:12px 0 36px;}
+    .formats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+
+    .format-card{border:1px solid var(--border);padding:0;overflow:hidden;background:var(--card-bg);transition:background .35s,border-color .35s,transform .3s,box-shadow .3s;cursor:pointer;}
+    .format-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.1);}
+    [data-theme="dark"] .format-card:hover{box-shadow:0 16px 40px rgba(0,0,0,.5);}
+    .format-card.featured{border-color:var(--red);border-width:2px;}
+
+    .format-card-header{padding:20px 22px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;transition:border-color .35s;}
+    .format-card-header .f-name{font-weight:800;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--fg);}
+    .format-card-header .f-badge{font-weight:700;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;background:var(--red);color:#fff;}
+    .format-card-header .f-badge.popular{background:var(--fg);}
+    [data-theme="dark"] .format-card-header .f-badge.popular{background:#f0f0f0;color:#0a0a0a;}
+
+    /* Page preview visual */
+    .page-preview{padding:24px;display:flex;justify-content:center;background:var(--spec-bg);transition:background .35s;}
+    .page-visual{background:#fff;border:1px solid #ddd;position:relative;box-shadow:0 4px 20px rgba(0,0,0,.08);}
+    [data-theme="dark"] .page-visual{background:#1a1a1a;border-color:#333;}
+    .page-visual .ad-zone{position:absolute;background:rgba(232,19,10,.12);border:1.5px dashed var(--red);display:flex;align-items:center;justify-content:center;}
+    .page-visual .ad-zone span{font-weight:700;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--red);text-align:center;padding:4px;}
+    .page-visual .page-content{width:100%;height:100%;background:repeating-linear-gradient(0deg,transparent,transparent 10px,rgba(0,0,0,.04) 10px,rgba(0,0,0,.04) 11px);}
+
+    .format-card-body{padding:20px 22px 22px;}
+    .spec-row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;transition:border-color .35s;}
+    .spec-row:last-child{border-bottom:none;}
+    .spec-row .s-label{font-weight:600;color:var(--fg-muted);}
+    .spec-row .s-value{font-weight:700;color:var(--fg);}
+    .spec-price{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:baseline;justify-content:space-between;transition:border-color .35s;}
+    .spec-price .p-label{font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--fg-muted);}
+    .spec-price .p-value{font-weight:900;font-size:20px;color:var(--red);}
+
+    /* SPECS TABLE */
+    .specs-table-section{padding:64px 60px;background:var(--bg-alt);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s;}
+    .specs-table{width:100%;border-collapse:collapse;margin-top:0;}
+    .specs-table thead th{background:var(--table-head);color:var(--table-head-fg);font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:14px 18px;text-align:left;transition:background .35s,color .35s;}
+    .specs-table tbody tr{border-bottom:1px solid var(--border);transition:background .2s;}
+    .specs-table tbody tr:hover{background:var(--bg);}
+    .specs-table tbody tr:nth-child(even){background:var(--table-alt);}
+    .specs-table tbody tr:nth-child(even):hover{background:var(--bg);}
+    .specs-table tbody td{padding:14px 18px;font-size:13px;color:var(--fg);vertical-align:top;transition:color .35s;}
+    .specs-table tbody td:first-child{font-weight:700;}
+    .specs-table .tag{display:inline-block;background:var(--tag-bg);color:var(--tag-fg);font-weight:600;font-size:10px;letter-spacing:1px;padding:3px 8px;margin:2px 2px 2px 0;transition:background .35s,color .35s;}
+
+    /* TECHNICAL REQUIREMENTS */
+    .tech-section{padding:64px 60px;background:var(--bg);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s;}
+    .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+    .tech-card{background:var(--card-bg);border:1px solid var(--border);padding:28px;transition:background .35s,border-color .35s;}
+    .tech-card .t-icon{font-size:28px;color:var(--red);margin-bottom:16px;}
+    .tech-card h4{font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--fg);margin-bottom:12px;}
+    .tech-card ul{list-style:none;padding:0;}
+    .tech-card ul li{font-size:13px;color:var(--fg-muted);padding:6px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;transition:border-color .35s;}
+    .tech-card ul li:last-child{border-bottom:none;}
+    .tech-card ul li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--red);flex-shrink:0;}
+
+    /* DEADLINES */
+    .deadlines-section{padding:64px 60px;background:var(--bg-alt);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s;}
+    .deadlines-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+    .deadline-item{padding:28px 32px;border-right:1px solid var(--border);position:relative;transition:border-color .35s;}
+    .deadline-item:last-child{border-right:none;}
+    .deadline-item .d-issue{font-weight:700;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+    .deadline-item .d-name{font-weight:900;font-size:16px;color:var(--fg);margin-bottom:4px;}
+    .deadline-item .d-dates{font-size:12px;color:var(--fg-muted);margin-bottom:12px;}
+    .deadline-item .d-date-row{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;}
+    .deadline-item .d-date-row span:first-child{color:var(--fg-muted);font-weight:600;}
+    .deadline-item .d-date-row span:last-child{color:var(--fg);font-weight:700;}
+    .deadline-status{font-weight:700;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;display:inline-block;margin-top:8px;}
+    .status-open{background:rgba(0,180,0,.1);color:#00a000;}
+    .status-soon{background:rgba(232,19,10,.1);color:var(--red);}
+    .status-closed{background:rgba(100,100,100,.1);color:var(--fg-muted);}
+
+    /* CTA BAND */
+    .cta-band{background:var(--bg-dark);padding:64px 60px;display:flex;align-items:center;justify-content:space-between;gap:40px;transition:background .35s;}
+    [data-theme="dark"] .cta-band{background:#000;border-top:1px solid var(--border);}
+    .cta-band h2{font-weight:900;font-size:clamp(24px,3.5vw,44px);color:#fff;line-height:.9;text-transform:uppercase;}
+    .cta-band p{font-size:14px;color:rgba(255,255,255,.6);margin-top:12px;max-width:400px;}
+    .cta-actions{display:flex;gap:14px;flex-shrink:0;flex-wrap:wrap;}
+
+    /* NEWSLETTER */
+    .newsletter-strip{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:44px 60px;background:var(--nl-bg);border-top:1px solid var(--border);transition:background .35s,border-color .35s;}
+    .newsletter-strip .nl-text h2{font-weight:900;font-size:clamp(20px,2.8vw,30px);color:var(--fg);text-transform:uppercase;line-height:1;margin-bottom:6px;}
+    .newsletter-strip .nl-text p{font-size:13px;color:var(--fg-muted);}
+    .newsletter-strip .nl-form{display:flex;flex:1;max-width:540px;}
+    .newsletter-strip .nl-form input{flex:1;border:1px solid var(--border);border-right:none;background:var(--bg);color:var(--fg);font-family:'Poppins',sans-serif;font-size:13px;padding:13px 18px;outline:none;transition:border-color .2s,background .35s,color .35s;}
+    .newsletter-strip .nl-form input:focus{border-color:var(--red);}
+    .newsletter-strip .nl-form button{background:var(--bg-dark);color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;border:none;padding:13px 22px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .2s;}
+    [data-theme="dark"] .newsletter-strip .nl-form button{background:#f0f0f0;color:#0a0a0a;}
+    .newsletter-strip .nl-form button:hover{background:var(--red);color:#fff;}
+
+    /* FOOTER */
+    footer{padding:60px 60px 30px;border-top:2px solid var(--border-strong);background:var(--bg);transition:background .35s,border-color .35s;}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+    .footer-brand .logo{font-weight:900;font-size:34px;color:var(--fg);}
+    .footer-brand .logo span{color:var(--red);}
+    .footer-brand small{display:block;font-weight:700;font-size:10px;letter-spacing:5px;margin-bottom:14px;color:var(--fg);}
+    .footer-brand p{font-size:13px;color:var(--fg-muted);line-height:1.7;}
+    .footer-col h4{font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;color:var(--fg);}
+    .footer-col a{display:block;font-size:13px;color:var(--fg-muted);margin-bottom:8px;transition:color .2s;}
+    .footer-col a:hover{color:var(--red);}
+    .footer-socials{display:flex;gap:16px;margin-top:16px;}
+    .footer-socials a{font-size:16px;color:var(--fg);transition:color .2s;}
+    .footer-socials a:hover{color:var(--red);}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid var(--border);font-weight:700;font-size:12px;color:var(--fg-muted);transition:border-color .35s;}
+    .footer-bottom .highlight{color:var(--red);}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+    .hero-banner h1{animation:fadeUp .65s ease both;}
+    .hero-banner p{animation:fadeUp .65s .1s ease both;}
+    .hero-actions{animation:fadeUp .65s .2s ease both;}
+
+    @media(max-width:992px){
+      .topbar,nav.main-nav,.breadcrumb-bar,.formats-section,.specs-table-section,.tech-section,.deadlines-section,.cta-band,.newsletter-strip,footer{padding-left:20px;padding-right:20px;}
+      nav.main-nav{gap:14px;flex-wrap:wrap;}
+      .hero-banner{grid-template-columns:1fr;padding:48px 24px;}
+      .hero-right{display:none;}
+      .formats-grid,.tech-grid{grid-template-columns:1fr 1fr;}
+      .deadlines-grid{grid-template-columns:1fr 1fr;}
+      .deadline-item:nth-child(2){border-right:none;}
+      .deadline-item:nth-child(3){border-right:1px solid var(--border);}
+      .cta-band{flex-direction:column;align-items:flex-start;}
+      .footer-top{grid-template-columns:1fr 1fr;}
+      .newsletter-strip{flex-direction:column;align-items:flex-start;}
+      .newsletter-strip .nl-form{max-width:100%;width:100%;}
+    }
+    @media(max-width:576px){
+      .topbar .logo{font-size:26px;}
+      .formats-grid,.tech-grid{grid-template-columns:1fr;}
+      .deadlines-grid{grid-template-columns:1fr;}
+      .deadline-item{border-right:none;border-bottom:1px solid var(--border);}
+      .footer-top{grid-template-columns:1fr;}
+      .theme-toggle{bottom:20px;right:20px;}
+      footer{padding:40px 20px 20px;}
+    }
+  </style>
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle" title="Toggle dark / light mode">
+  <i class="fas fa-moon" id="themeIcon"></i>
+</button>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="socials">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-x-twitter"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="far fa-envelope"></i></a>
+  </div>
+  <div class="logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+  <div class="right">
+    <span><i class="fas fa-location-dot" style="color:var(--red)"></i> DAR ES SALAAM, TANZANIA</span>
+    <a href="#"><i class="fas fa-search"></i></a>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="main-nav">
+  <a href="4teen-magazine.html">HOME</a>
+  <a href="4teen-stories.html">STORIES</a>
+  <a href="4teen-music.html">MUSIC</a>
+  <a href="4teen-culture.html">CULTURE</a>
+  <a href="4teen-art.html">ART</a>
+  <a href="4teen-photography.html">PHOTOGRAPHY</a>
+  <a href="4teen-quickinterview.html">QUICK INTERVIEWS</a>
+  <a href="4teen-issues.html">ISSUES</a>
+  <a href="4teen-about.html">ABOUT</a>
+  <a href="4teen-shop.html">SHOP</a>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-bar">
+  <a href="4teen-magazine.html">HOME</a>
+  <span class="sep"><i class="fas fa-chevron-right"></i></span>
+  <a href="4teen-advertise.html">ADVERTISE</a>
+  <span class="sep"><i class="fas fa-chevron-right"></i></span>
+  <span class="crumb-active">PRINT AD SPECIFICATIONS</span>
+</div>
+
+<!-- HERO -->
+<section class="hero-banner">
+  <div class="hero-left">
+    <a href="4teen-advertise.html" class="back-link"><i class="fas fa-arrow-left"></i> BACK TO ADVERTISE</a>
+    <div class="hero-pill"><span><i class="fas fa-book-open" style="margin-right:6px;"></i> PRINT ADVERTISING</span></div>
+    <h1>PRINT AD<br>SPECIFICATIONS</h1>
+    <p>Everything you need to submit a print ad for 4TEEN Magazine. Sizes, formats, resolutions and deadlines — all in one place.</p>
+    <div class="hero-actions">
+      <button class="btn-download" onclick="window.print()"><i class="fas fa-download"></i> DOWNLOAD MEDIA KIT</button>
+      <a href="4teen-advertise.html#options" class="btn-contact"><i class="fas fa-envelope"></i> CONTACT US</a>
+    </div>
+  </div>
+
+  <!-- Magazine visual mockups -->
+  <div class="hero-right">
+    <!-- Full page -->
+    <div class="mag-mockup" style="width:140px;height:190px;">
+      <img src="https://images.unsplash.com/photo-1584999734482-0361aecad844?w=300&q=80" alt="Full Page Ad"/>
+      <div class="mag-label-overlay">
+        <span class="ml-badge">FULL PAGE</span>
+        <span class="ml-title">210×297mm</span>
+        <span class="ml-size">+ 3mm bleed</span>
+      </div>
+    </div>
+    <!-- Half page -->
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="mag-mockup" style="width:120px;height:88px;">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=300&q=80" alt="Half Page Ad" style="height:100%;object-fit:cover;"/>
+        <div class="mag-label-overlay">
+          <span class="ml-badge">HALF PAGE</span>
+          <span class="ml-title">210×148mm</span>
+        </div>
+      </div>
+      <div class="mag-mockup" style="width:120px;height:60px;">
+        <img src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?w=300&q=80" alt="Quarter Page Ad" style="height:100%;object-fit:cover;"/>
+        <div class="mag-label-overlay">
+          <span class="ml-badge">QUARTER</span>
+          <span class="ml-title">105×148mm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAT CARDS -->
+<section class="formats-section">
+  <div class="section-label">AD PLACEMENTS</div>
+  <h2 class="section-title">CHOOSE YOUR FORMAT</h2>
+  <div class="section-divider"></div>
+
+  <div class="formats-grid">
+
+    <!-- Full Page -->
+    <div class="format-card featured">
+      <div class="format-card-header">
+        <span class="f-name">FULL PAGE</span>
+        <span class="f-badge">MOST POPULAR</span>
+      </div>
+      <div class="page-preview">
+        <div class="page-visual" style="width:120px;height:162px;">
+          <div class="page-content"></div>
+          <div class="ad-zone" style="inset:0;"><span>YOUR AD<br>FULL PAGE</span></div>
+        </div>
+      </div>
+      <div class="format-card-body">
+        <div class="spec-row"><span class="s-label">Trim Size</span><span class="s-value">210 × 297 mm</span></div>
+        <div class="spec-row"><span class="s-label">Bleed</span><span class="s-value">216 × 303 mm</span></div>
+        <div class="spec-row"><span class="s-label">Safe Area</span><span class="s-value">200 × 287 mm</span></div>
+        <div class="spec-row"><span class="s-label">Resolution</span><span class="s-value">300 DPI min</span></div>
+        <div class="spec-row"><span class="s-label">Colour Mode</span><span class="s-value">CMYK</span></div>
+        <div class="spec-price">
+          <span class="p-label">Starting From</span>
+          <span class="p-value">TZS 850,000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Half Page -->
+    <div class="format-card">
+      <div class="format-card-header">
+        <span class="f-name">HALF PAGE</span>
+        <span class="f-badge popular">GREAT VALUE</span>
+      </div>
+      <div class="page-preview">
+        <div class="page-visual" style="width:120px;height:162px;">
+          <div class="page-content"></div>
+          <div class="ad-zone" style="left:0;right:0;top:0;height:50%;"><span>YOUR AD<br>HALF PAGE</span></div>
+        </div>
+      </div>
+      <div class="format-card-body">
+        <div class="spec-row"><span class="s-label">Trim Size</span><span class="s-value">210 × 148 mm</span></div>
+        <div class="spec-row"><span class="s-label">Bleed</span><span class="s-value">216 × 154 mm</span></div>
+        <div class="spec-row"><span class="s-label">Safe Area</span><span class="s-value">200 × 138 mm</span></div>
+        <div class="spec-row"><span class="s-label">Resolution</span><span class="s-value">300 DPI min</span></div>
+        <div class="spec-row"><span class="s-label">Colour Mode</span><span class="s-value">CMYK</span></div>
+        <div class="spec-price">
+          <span class="p-label">Starting From</span>
+          <span class="p-value">TZS 480,000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quarter Page -->
+    <div class="format-card">
+      <div class="format-card-header">
+        <span class="f-name">QUARTER PAGE</span>
+      </div>
+      <div class="page-preview">
+        <div class="page-visual" style="width:120px;height:162px;">
+          <div class="page-content"></div>
+          <div class="ad-zone" style="left:0;right:50%;top:0;height:50%;"><span>AD</span></div>
+        </div>
+      </div>
+      <div class="format-card-body">
+        <div class="spec-row"><span class="s-label">Trim Size</span><span class="s-value">105 × 148 mm</span></div>
+        <div class="spec-row"><span class="s-label">Bleed</span><span class="s-value">N/A (no bleed)</span></div>
+        <div class="spec-row"><span class="s-label">Safe Area</span><span class="s-value">95 × 138 mm</span></div>
+        <div class="spec-row"><span class="s-label">Resolution</span><span class="s-value">300 DPI min</span></div>
+        <div class="spec-row"><span class="s-label">Colour Mode</span><span class="s-value">CMYK</span></div>
+        <div class="spec-price">
+          <span class="p-label">Starting From</span>
+          <span class="p-value">TZS 250,000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inside Front Cover -->
+    <div class="format-card featured">
+      <div class="format-card-header">
+        <span class="f-name">INSIDE FRONT COVER</span>
+        <span class="f-badge">PREMIUM</span>
+      </div>
+      <div class="page-preview">
+        <div class="page-visual" style="width:120px;height:162px;border:2px solid var(--red);">
+          <div class="page-content"></div>
+          <div class="ad-zone" style="inset:0;"><span>IFC<br>PREMIUM</span></div>
+        </div>
+      </div>
+      <div class="format-card-body">
+        <div class="spec-row"><span class="s-label">Trim Size</span><span class="s-value">210 × 297 mm</span></div>
+        <div class="spec-row"><span class="s-label">Bleed</span><span class="s-value">216 × 303 mm</span></div>
+        <div class="spec-row"><span class="s-label">Safe Area</span><span class="s-value">200 × 287 mm</span></div>
+        <div class="spec-row"><span class="s-label">Resolution</span><span class="s-value">300 DPI min</span></div>
+        <div class="spec-row"><span class="s-label">Colour Mode</span><span class="s-value">CMYK</span></div>
+        <div class="spec-price">
+          <span class="p-label">Starting From</span>
+          <span class="p-value">TZS 1,200,000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inside Back Cover -->
+    <div class="format-card">
+      <div class="format-card-header">
+        <span class="f-name">INSIDE BACK COVER</span>
+        <span class="f-badge popular">PREMIUM</span>
+      </div>
+      <div class="page-preview">
+        <div class="page-visual" style="width:120px;height:162px;border:2px solid var(--fg-muted);">
+          <div class="page-content"></div>
+          <div class="ad-zone" style="inset:0;"><span>IBC<br>PREMIUM</span></div>
+        </div>
+      </div>
+      <div class="format-card-body">
+        <div class="spec-row"><span class="s-label">Trim Size</span><span class="s-value">210 × 297 mm</span></div>
+        <div class="spec-row"><span class="s-label">Bleed</span><span class="s-value">216 × 303 mm</span></div>
+        <div class="spec-row"><span class="s-label">Safe Area</span><span class="s-value">200 × 287 mm</span></div>
+        <div class="spec-row"><span class="s-label">Resolution</span><span class="s-value">300 DPI min</span></div>
+        <div class="spec-row"><span class="s-label">Colour Mode</span><span class="s-value">CMYK</span></div>
+        <div class="spec-price">
+          <span class="p-label">Starting From</span>
+          <span class="p-value">TZS 1,000,000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Outside Back Cover -->
+    <div class="format-card">
+      <div class="format-card-header">
+        <span class="f-name">OUTSIDE BACK COVER</span>
+        <span class="f-badge">TOP SPOT</span>
+      </div>
+      <div class="page-preview">
+        <div class="page-visual" style="width:120px;height:162px;border:2px solid gold;">
+          <div class="page-content"></div>
+          <div class="ad-zone" style="inset:0;border-color:gold;background:rgba(255,200,0,.1);"><span style="color:goldenrod;">OBC<br>TOP SPOT</span></div>
+        </div>
+      </div>
+      <div class="format-card-body">
+        <div class="spec-row"><span class="s-label">Trim Size</span><span class="s-value">210 × 297 mm</span></div>
+        <div class="spec-row"><span class="s-label">Bleed</span><span class="s-value">216 × 303 mm</span></div>
+        <div class="spec-row"><span class="s-label">Safe Area</span><span class="s-value">200 × 287 mm</span></div>
+        <div class="spec-row"><span class="s-label">Resolution</span><span class="s-value">300 DPI min</span></div>
+        <div class="spec-row"><span class="s-label">Colour Mode</span><span class="s-value">CMYK</span></div>
+        <div class="spec-price">
+          <span class="p-label">Starting From</span>
+          <span class="p-value">TZS 1,500,000</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SPECS TABLE -->
+<section class="specs-table-section">
+  <div class="section-label">COMPLETE REFERENCE</div>
+  <h2 class="section-title">FULL SPECIFICATIONS TABLE</h2>
+  <div class="section-divider"></div>
+
+  <table class="specs-table">
+    <thead>
+      <tr>
+        <th>Ad Format</th>
+        <th>Trim Size</th>
+        <th>Bleed Size</th>
+        <th>Safe Zone</th>
+        <th>Resolution</th>
+        <th>Colour</th>
+        <th>File Formats</th>
+        <th>Rate (TZS)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Full Page</td>
+        <td>210 × 297 mm</td>
+        <td>216 × 303 mm</td>
+        <td>200 × 287 mm</td>
+        <td>300 DPI</td>
+        <td>CMYK</td>
+        <td><span class="tag">PDF/X-1a</span><span class="tag">TIFF</span><span class="tag">AI</span></td>
+        <td>850,000+</td>
+      </tr>
+      <tr>
+        <td>Half Page (Horizontal)</td>
+        <td>210 × 148 mm</td>
+        <td>216 × 154 mm</td>
+        <td>200 × 138 mm</td>
+        <td>300 DPI</td>
+        <td>CMYK</td>
+        <td><span class="tag">PDF/X-1a</span><span class="tag">TIFF</span></td>
+        <td>480,000+</td>
+      </tr>
+      <tr>
+        <td>Half Page (Vertical)</td>
+        <td>105 × 297 mm</td>
+        <td>111 × 303 mm</td>
+        <td>95 × 287 mm</td>
+        <td>300 DPI</td>
+        <td>CMYK</td>
+        <td><span class="tag">PDF/X-1a</span><span class="tag">TIFF</span></td>
+        <td>480,000+</td>
+      </tr>
+      <tr>
+        <td>Quarter Page</td>
+        <td>105 × 148 mm</td>
+        <td>No bleed</td>
+        <td>95 × 138 mm</td>
+        <td>300 DPI</td>
+        <td>CMYK</td>
+        <td><span class="tag">PDF/X-1a</span><span class="tag">TIFF</span></td>
+        <td>250,000+</td>
+      </tr>
+      <tr>
+        <td>Inside Front Cover (IFC)</td>
+        <td>210 × 297 mm</td>
+        <td>216 × 303 mm</td>
+        <td>200 × 287 mm</td>
+        <td>300 DPI</td>
+        <td>CMYK</td>
+        <td><span class="tag">PDF/X-1a</span><span class="tag">TIFF</span><span class="tag">AI</span></td>
+        <td>1,200,000+</td>
+      </tr>
+      <tr>
+        <td>Inside Back Cover (IBC)</td>
+        <td>210 × 297 mm</td>
+        <td>216 × 303 mm</td>
+        <td>200 × 287 mm</td>
+        <td>300 DPI</td>
+        <td>CMYK</td>
+        <td><span class="tag">PDF/X-1a</span><span class="tag">TIFF</span><span class="tag">AI</span></td>
+        <td>1,000,000+</td>
+      </tr>
+      <tr>
+        <td>Outside Back Cover (OBC)</td>
+        <td>210 × 297 mm</td>
+        <td>216 × 303 mm</td>
+        <td>200 × 287 mm</td>
+        <td>300 DPI</td>
+        <td>CMYK</td>
+        <td><span class="tag">PDF/X-1a</span><span class="tag">TIFF</span><span class="tag">AI</span></td>
+        <td>1,500,000+</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- TECHNICAL REQUIREMENTS -->
+<section class="tech-section">
+  <div class="section-label">FILE REQUIREMENTS</div>
+  <h2 class="section-title">TECHNICAL REQUIREMENTS</h2>
+  <div class="section-divider"></div>
+
+  <div class="tech-grid">
+    <div class="tech-card">
+      <div class="t-icon"><i class="fas fa-file-image"></i></div>
+      <h4>FILE FORMAT</h4>
+      <ul>
+        <li>PDF/X-1a (preferred)</li>
+        <li>High-resolution TIFF</li>
+        <li>Adobe Illustrator (AI)</li>
+        <li>Adobe InDesign (INDD) with links</li>
+        <li>No Word or PowerPoint files</li>
+      </ul>
+    </div>
+    <div class="tech-card">
+      <div class="t-icon"><i class="fas fa-palette"></i></div>
+      <h4>COLOUR &amp; RESOLUTION</h4>
+      <ul>
+        <li>CMYK colour mode only — no RGB</li>
+        <li>Minimum 300 DPI at final size</li>
+        <li>Total ink coverage: max 280%</li>
+        <li>No spot colours (convert to CMYK)</li>
+        <li>Embed all fonts and images</li>
+      </ul>
+    </div>
+    <div class="tech-card">
+      <div class="t-icon"><i class="fas fa-ruler-combined"></i></div>
+      <h4>BLEED &amp; SAFE ZONE</h4>
+      <ul>
+        <li>3mm bleed on all sides</li>
+        <li>Keep key content 5mm from trim</li>
+        <li>Text must stay within safe zone</li>
+        <li>Logos must stay within safe zone</li>
+        <li>No white borders on full-bleed ads</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DEADLINES -->
+<section class="deadlines-section">
+  <div class="section-label">SUBMISSION DEADLINES</div>
+  <h2 class="section-title">2024 ISSUE DEADLINES</h2>
+  <div class="section-divider"></div>
+
+  <div class="deadlines-grid">
+    <div class="deadline-item">
+      <div class="d-issue">ISSUE 03</div>
+      <div class="d-name">THE MOVEMENT</div>
+      <div class="d-date-row"><span>Booking Closes</span><span>30 JUN 2024</span></div>
+      <div class="d-date-row"><span>Artwork Due</span><span>15 JUL 2024</span></div>
+      <div class="d-date-row"><span>On Sale</span><span>01 AUG 2024</span></div>
+      <span class="deadline-status status-open">OPEN</span>
+    </div>
+    <div class="deadline-item">
+      <div class="d-issue">ISSUE 04</div>
+      <div class="d-name">BOLD EXPRESSIONS</div>
+      <div class="d-date-row"><span>Booking Closes</span><span>30 SEP 2024</span></div>
+      <div class="d-date-row"><span>Artwork Due</span><span>15 OCT 2024</span></div>
+      <div class="d-date-row"><span>On Sale</span><span>01 NOV 2024</span></div>
+      <span class="deadline-status status-soon">BOOKING SOON</span>
+    </div>
+    <div class="deadline-item">
+      <div class="d-issue">ISSUE 01</div>
+      <div class="d-name">THE IDENTITY</div>
+      <div class="d-date-row"><span>Booking Closes</span><span>28 FEB 2024</span></div>
+      <div class="d-date-row"><span>Artwork Due</span><span>10 MAR 2024</span></div>
+      <div class="d-date-row"><span>On Sale</span><span>01 MAY 2024</span></div>
+      <span class="deadline-status status-closed">CLOSED</span>
+    </div>
+    <div class="deadline-item">
+      <div class="d-issue">ISSUE 02</div>
+      <div class="d-name">ROOTS &amp; FUTURE</div>
+      <div class="d-date-row"><span>Booking Closes</span><span>30 APR 2024</span></div>
+      <div class="d-date-row"><span>Artwork Due</span><span>12 MAY 2024</span></div>
+      <div class="d-date-row"><span>On Sale</span><span>01 JUN 2024</span></div>
+      <span class="deadline-status status-closed">CLOSED</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div>
+    <h2>READY TO BOOK<br>YOUR PRINT AD?</h2>
+    <p>Get in touch with our advertising team and we'll help you choose the best placement for your brand.</p>
+  </div>
+  <div class="cta-actions">
+    <a href="4teen-advertise.html" class="btn-download"><i class="fas fa-envelope"></i> CONTACT AD TEAM</a>
+    <button class="btn-contact" onclick="window.print()"><i class="fas fa-print"></i> PRINT SPECS</button>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter-strip">
+  <div class="nl-text">
+    <h2>STAY CONNECTED.</h2>
+    <p>Get the latest drops, advertising opportunities and updates straight to your inbox.</p>
+  </div>
+  <div class="nl-form">
+    <input type="email" id="nlEmail" placeholder="Enter your email"/>
+    <button id="nlBtn">SUBSCRIBE <i class="fas fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+      <p>A platform for African youth culture, creativity, and bold expression.<br>Based in Tanzania.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="4teen-stories.html">Stories</a><a href="4teen-music.html">Music</a>
+      <a href="4teen-culture.html">Culture</a><a href="#">Art</a>
+      <a href="4teen-photography.html">Photography</a><a href="4teen-quickinterview.html">Quick Interviews</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="4teen-about.html">About Us</a><a href="#">Our Team</a>
+      <a href="4teen-submissions.html">Submissions</a><a href="4teen-advertise.html">Advertise</a><a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">FAQs</a><a href="#">Shipping &amp; Delivery</a>
+      <a href="#">Returns &amp; Exchanges</a><a href="#">Terms &amp; Conditions</a><a href="#">Privacy Policy</a>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="far fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 4TEEN Magazine. All Rights Reserved.</span>
+    <span>Made in <span class="highlight">Tanzania</span>. For the World.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  /* Theme */
+  const html=document.documentElement,toggleBtn=document.getElementById('themeToggle'),icon=document.getElementById('themeIcon');
+  function applyTheme(t){html.setAttribute('data-theme',t);icon.className=t==='dark'?'fas fa-sun':'fas fa-moon';localStorage.setItem('4teen-theme',t);}
+  applyTheme(localStorage.getItem('4teen-theme')||'dark');
+  toggleBtn.addEventListener('click',()=>applyTheme(html.getAttribute('data-theme')==='dark'?'light':'dark'));
+
+  /* Newsletter */
+  document.getElementById('nlBtn').addEventListener('click',()=>{
+    const input=document.getElementById('nlEmail');
+    if(input.value.includes('@')){input.value='';input.placeholder="✓ You're subscribed!";setTimeout(()=>{input.placeholder='Enter your email';},3000);}
+    else{input.style.borderColor='var(--red)';setTimeout(()=>{input.style.borderColor='';},1500);}
+  });
+
+  /* Scroll Reveal */
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';obs.unobserve(e.target);}});
+  },{threshold:0.08});
+  document.querySelectorAll('.format-card,.tech-card,.deadline-item').forEach(el=>{
+    el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .5s ease,transform .5s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>

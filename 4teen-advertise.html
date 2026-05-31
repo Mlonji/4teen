@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>4TEEN Magazine – Advertise</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ══════════════════════════════════════
+       THEME VARIABLES
+    ══════════════════════════════════════ */
+    :root, [data-theme="light"] {
+      --red:           #E8130A;
+      --bg:            #ffffff;
+      --bg-alt:        #f5f5f5;
+      --bg-dark:       #0a0a0a;
+      --fg:            #0a0a0a;
+      --fg-muted:      #666666;
+      --border:        #e0e0e0;
+      --border-strong: #0a0a0a;
+      --card-bg:       #ffffff;
+      --icon-circle:   #0a0a0a;
+      --icon-fg:       #ffffff;
+      --step-bg:       #f5f5f5;
+      --stat-bar-bg:   #0a0a0a;
+      --stat-bar-fg:   #ffffff;
+      --cta-bg:        #0a0a0a;
+      --cta-fg:        #ffffff;
+    }
+    [data-theme="dark"] {
+      --red:           #FF2D23;
+      --bg:            #0a0a0a;
+      --bg-alt:        #141414;
+      --bg-dark:       #000000;
+      --fg:            #f0f0f0;
+      --fg-muted:      #999999;
+      --border:        #2a2a2a;
+      --border-strong: #f0f0f0;
+      --card-bg:       #141414;
+      --icon-circle:   #f0f0f0;
+      --icon-fg:       #0a0a0a;
+      --step-bg:       #141414;
+      --stat-bar-bg:   #000000;
+      --stat-bar-fg:   #f0f0f0;
+      --cta-bg:        #111111;
+      --cta-fg:        #f0f0f0;
+    }
+
+    /* ══════════════════════════════════════
+       BASE
+    ══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg); color: var(--fg);
+      overflow-x: hidden;
+      transition: background .35s ease, color .35s ease;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; width: 100%; }
+
+    /* ══════════════════════════════════════
+       THEME TOGGLE
+    ══════════════════════════════════════ */
+    .theme-toggle {
+      position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--bg-dark); color: #fff;
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,.3);
+      transition: background .3s, color .3s, transform .2s;
+    }
+    [data-theme="dark"] .theme-toggle { background: #f0f0f0; color: #0a0a0a; }
+    .theme-toggle:hover { transform: scale(1.1); }
+
+    /* ══════════════════════════════════════
+       TOP BAR
+    ══════════════════════════════════════ */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 40px;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      transition: background .35s, border-color .35s;
+    }
+    .topbar .socials a { margin-right: 14px; font-size: 15px; color: var(--fg); transition: color .2s; }
+    .topbar .socials a:hover { color: var(--red); }
+    .topbar .logo { font-weight: 900; font-size: 38px; letter-spacing: 2px; text-align: center; line-height: 1; color: var(--fg); }
+    .topbar .logo span { color: var(--red); }
+    .topbar .logo small { display: block; font-weight: 700; font-size: 11px; letter-spacing: 6px; color: var(--fg); }
+    .topbar .right { display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 13px; color: var(--fg); }
+
+    /* ══════════════════════════════════════
+       NAV
+    ══════════════════════════════════════ */
+    nav.main-nav {
+      display: flex; align-items: center; justify-content: center;
+      gap: 40px; padding: 14px 40px;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      transition: background .35s, border-color .35s;
+    }
+    nav.main-nav a {
+      font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--fg); position: relative; padding-bottom: 4px; transition: color .2s;
+    }
+    nav.main-nav a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--red); transition: width .3s;
+    }
+    nav.main-nav a:hover::after, nav.main-nav a.active::after { width: 100%; }
+    nav.main-nav a.active { color: var(--red); }
+
+    /* ══════════════════════════════════════
+       HERO
+    ══════════════════════════════════════ */
+    .hero {
+      position: relative; overflow: hidden;
+      min-height: 480px;
+      background: #0a0a0a;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1400&q=80') center/cover no-repeat;
+      filter: brightness(.28);
+      transition: filter .35s;
+    }
+    [data-theme="dark"] .hero-bg { filter: brightness(.18); }
+
+    .hero-left {
+      position: relative; z-index: 2;
+      padding: 70px 50px 70px 60px;
+    }
+    .hero-label {
+      font-weight: 700; font-size: 11px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--red); margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-weight: 900; font-size: clamp(36px, 5vw, 66px);
+      line-height: .92; color: #ffffff; margin-bottom: 0;
+    }
+    .hero-divider { width: 52px; height: 3px; background: var(--red); margin: 22px 0; }
+    .hero p {
+      font-size: 15px; color: rgba(255,255,255,.7); line-height: 1.75;
+      max-width: 380px; margin-bottom: 32px;
+    }
+    .btn-hero-outline {
+      display: inline-flex; align-items: center; gap: 12px;
+      border: 2px solid #fff; color: #fff;
+      font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      padding: 13px 24px; cursor: pointer; background: transparent;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .btn-hero-outline:hover { background: var(--red); border-color: var(--red); color: #fff; }
+
+    /* Right panel text */
+    .hero-right {
+      position: relative; z-index: 2;
+      padding: 70px 60px 70px 40px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-slogan {
+      font-weight: 900; font-size: clamp(28px, 4vw, 52px);
+      line-height: .92; color: #fff; text-align: right; text-transform: uppercase;
+    }
+
+    /* ══════════════════════════════════════
+       WHY ADVERTISE
+    ══════════════════════════════════════ */
+    .why-section {
+      display: grid; grid-template-columns: 280px 1fr;
+      padding: 70px 60px; gap: 60px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg); transition: background .35s, border-color .35s;
+    }
+    .why-title h2 {
+      font-weight: 900; font-size: clamp(22px, 3vw, 34px);
+      line-height: 1; color: var(--fg); margin-bottom: 0;
+    }
+    .why-divider { width: 52px; height: 3px; background: var(--red); margin-top: 16px; }
+
+    .why-reasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+    .reason-item .reason-icon {
+      font-size: 28px; color: var(--red); margin-bottom: 14px;
+    }
+    .reason-item h4 {
+      font-weight: 800; font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--fg); margin-bottom: 10px;
+    }
+    .reason-item p { font-size: 13px; color: var(--fg-muted); line-height: 1.7; }
+
+    /* ══════════════════════════════════════
+       AUDIENCE STATS BAR
+    ══════════════════════════════════════ */
+    .audience-bar {
+      background: var(--stat-bar-bg);
+      display: flex; align-items: center; flex-wrap: wrap;
+      padding: 48px 60px; gap: 0;
+      transition: background .35s;
+    }
+    .audience-title {
+      flex-shrink: 0; margin-right: 56px;
+    }
+    .audience-title h3 {
+      font-weight: 900; font-size: 18px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--stat-bar-fg); line-height: 1;
+    }
+    .audience-title .a-divider { width: 40px; height: 3px; background: var(--red); margin-top: 10px; }
+    .audience-stats { display: flex; flex: 1; flex-wrap: wrap; }
+    .a-stat {
+      flex: 1; padding: 0 36px;
+      border-left: 1px solid rgba(255,255,255,.15);
+      min-width: 120px;
+    }
+    .a-stat:first-child { border-left: none; }
+    .a-stat .a-number {
+      font-weight: 900; font-size: clamp(28px, 4vw, 48px);
+      color: var(--stat-bar-fg); line-height: 1; margin-bottom: 6px;
+    }
+    .a-stat .a-label { font-size: 12px; color: rgba(255,255,255,.5); font-weight: 600; line-height: 1.4; }
+    [data-theme="dark"] .a-stat .a-label { color: rgba(240,240,240,.45); }
+
+    /* ══════════════════════════════════════
+       ADVERTISING OPTIONS
+    ══════════════════════════════════════ */
+    .ad-options {
+      padding: 70px 60px;
+      background: var(--bg); transition: background .35s;
+    }
+    .ad-options-header {
+      display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 40px;
+    }
+    .ad-options-header .left h2 {
+      font-weight: 900; font-size: clamp(22px, 3vw, 32px);
+      color: var(--fg); margin-bottom: 0;
+    }
+    .ad-options-header .left .ao-divider { width: 52px; height: 3px; background: var(--red); margin-top: 12px; }
+    .ad-options-header .right {
+      font-size: 13px; color: var(--fg-muted); max-width: 320px; text-align: right; padding-top: 6px;
+    }
+
+    .ad-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 36px; }
+
+    .ad-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      padding: 0 0 24px;
+      transition: background .35s, border-color .35s, transform .3s, box-shadow .3s;
+    }
+    .ad-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+    [data-theme="dark"] .ad-card:hover { box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+
+    .ad-card-header {
+      display: flex; align-items: center; gap: 14px;
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      transition: border-color .35s;
+    }
+    .ad-icon-circle {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--icon-circle); color: var(--icon-fg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+      transition: background .35s, color .35s;
+    }
+    .ad-card-title { font-weight: 800; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--fg); }
+
+    .ad-card-img { margin: 0 20px 16px; overflow: hidden; aspect-ratio: 4/3; }
+    .ad-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .ad-card:hover .ad-card-img img { transform: scale(1.04); }
+
+    .ad-card p { font-size: 12px; color: var(--fg-muted); line-height: 1.65; padding: 0 20px; margin-bottom: 18px; }
+    .btn-ad {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1.5px solid var(--border-strong); color: var(--fg);
+      font-weight: 700; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      padding: 10px 16px; cursor: pointer; background: transparent; margin: 0 20px;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .btn-ad:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+    /* Download link */
+    .media-kit-link {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--fg); border-top: 1px solid var(--border);
+      padding-top: 28px; transition: color .2s, border-color .35s;
+    }
+    .media-kit-link:hover { color: var(--red); }
+    .media-kit-link i { font-size: 16px; }
+
+    /* ══════════════════════════════════════
+       HOW IT WORKS
+    ══════════════════════════════════════ */
+    .how-it-works {
+      padding: 70px 60px;
+      background: var(--bg-alt); border-top: 1px solid var(--border);
+      transition: background .35s, border-color .35s;
+    }
+    .how-it-works .section-label {
+      font-weight: 700; font-size: 11px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--red); margin-bottom: 4px;
+    }
+    .how-it-works h2 {
+      font-weight: 900; font-size: clamp(22px, 3vw, 34px);
+      color: var(--fg); margin-bottom: 0;
+    }
+    .hiw-divider { width: 52px; height: 3px; background: var(--red); margin: 14px 0 40px; }
+    .steps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .step {
+      display: flex; align-items: flex-start; gap: 20px;
+      padding: 0 32px 0 0; position: relative;
+    }
+    /* Arrow connector */
+    .step:not(:last-child)::after {
+      content: '\f054'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+      position: absolute; right: 6px; top: 10px;
+      font-size: 12px; color: var(--fg-muted);
+    }
+    .step-num {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--red); color: #fff;
+      font-weight: 900; font-size: 16px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-body .step-icon { font-size: 22px; color: var(--red); margin-bottom: 10px; }
+    .step-body h4 { font-weight: 800; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--fg); margin-bottom: 8px; }
+    .step-body p { font-size: 13px; color: var(--fg-muted); line-height: 1.65; }
+
+    /* ══════════════════════════════════════
+       CTA / CONTACT BAND
+    ══════════════════════════════════════ */
+    .cta-band {
+      background: var(--cta-bg);
+      display: grid; grid-template-columns: 280px 1fr 1fr;
+      min-height: 280px;
+      transition: background .35s;
+    }
+    [data-theme="dark"] .cta-band { border-top: 1px solid var(--border); }
+    .cta-left {
+      position: relative; overflow: hidden;
+    }
+    .cta-left img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.5); }
+    .cta-left .cta-logo {
+      position: absolute; bottom: 24px; left: 24px;
+      font-weight: 900; font-size: 28px; color: #fff;
+    }
+    .cta-left .cta-logo span { color: var(--red); }
+    .cta-left .cta-logo small { display: block; font-weight: 700; font-size: 9px; letter-spacing: 5px; color: rgba(255,255,255,.6); }
+
+    .cta-middle {
+      padding: 48px 40px;
+      border-left: 1px solid rgba(255,255,255,.1);
+      border-right: 1px solid rgba(255,255,255,.1);
+    }
+    .cta-middle h2 {
+      font-weight: 900; font-size: clamp(22px, 3vw, 38px);
+      color: #fff; text-transform: uppercase; line-height: 1; margin-bottom: 0;
+    }
+    .cta-middle .cta-divider { width: 52px; height: 3px; background: var(--red); margin: 16px 0; }
+    .cta-middle p { font-size: 14px; color: rgba(255,255,255,.6); line-height: 1.7; }
+
+    .cta-right {
+      padding: 48px 40px;
+      display: flex; flex-direction: column; justify-content: center; gap: 20px;
+    }
+    .contact-item { display: flex; align-items: center; gap: 14px; }
+    .contact-item .c-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; color: var(--red); flex-shrink: 0;
+    }
+    .contact-item .c-text { font-size: 14px; color: rgba(255,255,255,.8); font-weight: 600; }
+    .contact-item .c-text:hover { color: var(--red); }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer { padding: 60px 60px 30px; border-top: 2px solid var(--border-strong); background: var(--bg); transition: background .35s, border-color .35s; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-brand .logo { font-weight: 900; font-size: 34px; color: var(--fg); }
+    .footer-brand .logo span { color: var(--red); }
+    .footer-brand small { display: block; font-weight: 700; font-size: 10px; letter-spacing: 5px; margin-bottom: 10px; color: var(--fg); }
+    .footer-brand p { font-size: 13px; color: var(--fg-muted); line-height: 1.7; margin-bottom: 14px; }
+    .footer-brand .brand-socials { display: flex; gap: 12px; }
+    .footer-brand .brand-socials a { font-size: 15px; color: var(--fg); transition: color .2s; }
+    .footer-brand .brand-socials a:hover { color: var(--red); }
+    .footer-col h4 { font-weight: 700; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; color: var(--fg); }
+    .footer-col a { display: block; font-size: 13px; color: var(--fg-muted); margin-bottom: 8px; transition: color .2s; }
+    .footer-col a:hover { color: var(--red); }
+    /* Newsletter in footer */
+    .footer-nl h4 { font-weight: 700; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; color: var(--fg); }
+    .footer-nl p { font-size: 12px; color: var(--fg-muted); margin-bottom: 14px; }
+    .footer-nl-form { display: flex; flex-direction: column; gap: 8px; }
+    .footer-nl-form input {
+      border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+      font-family: 'Poppins', sans-serif; font-size: 12px; padding: 10px 14px; outline: none;
+      transition: border-color .2s, background .35s, color .35s;
+    }
+    .footer-nl-form input:focus { border-color: var(--red); }
+    .footer-nl-form button {
+      background: var(--bg-dark); color: #fff;
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 2px;
+      border: none; padding: 11px 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background .2s;
+    }
+    [data-theme="dark"] .footer-nl-form button { background: #f0f0f0; color: #0a0a0a; }
+    .footer-nl-form button:hover { background: var(--red); color: #fff; }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 20px; border-top: 1px solid var(--border);
+      font-weight: 700; font-size: 12px; color: var(--fg-muted); transition: border-color .35s;
+    }
+    .footer-bottom .highlight { color: var(--red); }
+
+    /* ══════════════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-label  { animation: fadeUp .6s ease both; }
+    .hero h1     { animation: fadeUp .65s .08s ease both; }
+    .hero-divider { animation: fadeUp .65s .15s ease both; }
+    .hero p      { animation: fadeUp .65s .22s ease both; }
+    .btn-hero-outline { animation: fadeUp .65s .3s ease both; }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+    @media (max-width: 1100px) {
+      .ad-cards { grid-template-columns: repeat(2, 1fr); }
+      .why-reasons { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 992px) {
+      .topbar, nav.main-nav, footer { padding-left: 20px; padding-right: 20px; }
+      nav.main-nav { gap: 14px; flex-wrap: wrap; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 60px 24px; }
+      .why-section { grid-template-columns: 1fr; padding: 48px 24px; }
+      .audience-bar { flex-direction: column; align-items: flex-start; padding: 40px 24px; gap: 24px; }
+      .audience-stats { flex-wrap: wrap; gap: 20px; }
+      .a-stat { border-left: none; padding: 0; flex: 0 0 calc(50% - 10px); }
+      .ad-options { padding: 48px 24px; }
+      .ad-options-header { flex-direction: column; gap: 12px; }
+      .ad-options-header .right { text-align: left; }
+      .ad-cards { grid-template-columns: 1fr 1fr; }
+      .how-it-works { padding: 48px 24px; }
+      .steps-row { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .step::after { display: none; }
+      .cta-band { grid-template-columns: 1fr; }
+      .cta-left { height: 200px; }
+      .cta-middle, .cta-right { padding: 36px 24px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      footer { padding: 40px 20px 20px; }
+    }
+    @media (max-width: 576px) {
+      .topbar .logo { font-size: 26px; }
+      .ad-cards { grid-template-columns: 1fr; }
+      .steps-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .theme-toggle { bottom: 20px; right: 20px; }
+      .a-stat { flex: 0 0 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ THEME TOGGLE ═══ -->
+<button class="theme-toggle" id="themeToggle" title="Toggle dark / light mode">
+  <i class="fas fa-moon" id="themeIcon"></i>
+</button>
+
+<!-- ═══ TOP BAR ═══ -->
+<header class="topbar">
+  <div class="socials">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-x-twitter"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="far fa-envelope"></i></a>
+  </div>
+  <div class="logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+  <div class="right">
+    <span><i class="fas fa-location-dot" style="color:var(--red)"></i> DAR ES SALAAM, TANZANIA</span>
+    <a href="#"><i class="fas fa-search"></i></a>
+  </div>
+</header>
+
+<!-- ═══ NAV ═══ -->
+<nav class="main-nav">
+  <a href="4teen-magazine.html">HOME</a>
+  <a href="4teen-stories.html">STORIES</a>
+  <a href="4teen-music.html">MUSIC</a>
+  <a href="4teen-culture.html">CULTURE</a>
+  <a href="4teen-art.html">ART</a>
+  <a href="4teen-photography.html">PHOTOGRAPHY</a>
+  <a href="4teen-quickinterview.html">QUICK INTERVIEWS</a>
+  <a href="4teen-issues.html">ISSUES</a>
+  <a href="4teen-about.html">ABOUT</a>
+  <a href="4teen-shop.html">SHOP</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-left">
+    <div class="hero-label">ADVERTISE</div>
+    <h1>REACH THE CULTURE.<br>INSPIRE THE GENERATION.</h1>
+    <div class="hero-divider"></div>
+    <p>Partner with 4TEEN Magazine and connect with a passionate, engaged audience across Tanzania and the world.</p>
+    <a href="#" class="btn-hero-outline">DOWNLOAD MEDIA KIT <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-slogan">CULTURE<br>CREATES.<br>BRANDS<br>CONNECT.</div>
+  </div>
+</section>
+
+<!-- ═══ WHY ADVERTISE ═══ -->
+<section class="why-section">
+  <div class="why-title">
+    <h2>WHY ADVERTISE WITH 4TEEN?</h2>
+    <div class="why-divider"></div>
+  </div>
+  <div class="why-reasons">
+    <div class="reason-item">
+      <div class="reason-icon"><i class="fas fa-users"></i></div>
+      <h4>YOUTH-DRIVEN AUDIENCE</h4>
+      <p>We connect with a diverse and influential community of young creatives, trendsetters and culture shapers.</p>
+    </div>
+    <div class="reason-item">
+      <div class="reason-icon"><i class="fas fa-globe"></i></div>
+      <h4>WIDE REACH</h4>
+      <p>From Tanzania to the world. Our digital platform and print magazine give your brand maximum visibility.</p>
+    </div>
+    <div class="reason-item">
+      <div class="reason-icon"><i class="fas fa-heart"></i></div>
+      <h4>CULTURE ALIGNED</h4>
+      <p>We tell authentic stories that resonate. Your brand will be seen in a space that values creativity and identity.</p>
+    </div>
+    <div class="reason-item">
+      <div class="reason-icon"><i class="fas fa-chart-bar"></i></div>
+      <h4>ENGAGED COMMUNITY</h4>
+      <p>Our audience doesn't just consume, they engage, share and take action.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AUDIENCE STATS ═══ -->
+<div class="audience-bar">
+  <div class="audience-title">
+    <h3>OUR<br>AUDIENCE</h3>
+    <div class="a-divider"></div>
+  </div>
+  <div class="audience-stats">
+    <div class="a-stat">
+      <div class="a-number" data-final="500K+">0</div>
+      <div class="a-label">Monthly Website Visitors</div>
+    </div>
+    <div class="a-stat">
+      <div class="a-number" data-final="250K+">0</div>
+      <div class="a-label">Social Media Followers</div>
+    </div>
+    <div class="a-stat">
+      <div class="a-number" data-final="70%">0</div>
+      <div class="a-label">Age 16 – 30</div>
+    </div>
+    <div class="a-stat">
+      <div class="a-number" data-final="65%">0</div>
+      <div class="a-label">Based in Africa</div>
+    </div>
+    <div class="a-stat">
+      <div class="a-number" data-final="100+">0</div>
+      <div class="a-label">Countries Reached</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADVERTISING OPTIONS ═══ -->
+<section class="ad-options" id="options">
+  <div class="ad-options-header">
+    <div class="left">
+      <h2>ADVERTISING OPTIONS</h2>
+      <div class="ao-divider"></div>
+    </div>
+    <div class="right">Custom packages available. Let's build something great together.</div>
+  </div>
+
+  <div class="ad-cards">
+    <!-- Print Ads -->
+    <div class="ad-card">
+      <div class="ad-card-header">
+        <div class="ad-icon-circle"><i class="fas fa-book-open"></i></div>
+        <div class="ad-card-title">PRINT ADS</div>
+      </div>
+      <div class="ad-card-img">
+        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&q=80" alt="Print Ads"/>
+      </div>
+      <p>Full page, half page or premium placements in our quarterly print magazine.</p>
+      <a href="#" class="btn-ad">VIEW SPECIFICATIONS <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Digital Banners -->
+    <div class="ad-card">
+      <div class="ad-card-header">
+        <div class="ad-icon-circle"><i class="fas fa-desktop"></i></div>
+        <div class="ad-card-title">DIGITAL BANNERS</div>
+      </div>
+      <div class="ad-card-img">
+        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&q=80" alt="Digital Banners"/>
+      </div>
+      <p>Display your brand across our website with high-traffic banner placements.</p>
+      <a href="#" class="btn-ad">VIEW SPECIFICATIONS <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Social Media -->
+    <div class="ad-card">
+      <div class="ad-card-header">
+        <div class="ad-icon-circle"><i class="fas fa-mobile-alt"></i></div>
+        <div class="ad-card-title">SOCIAL MEDIA FEATURES</div>
+      </div>
+      <div class="ad-card-img">
+        <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600&q=80" alt="Social Media"/>
+      </div>
+      <p>Sponsored posts, stories, reels and takeovers to put your brand in front of our audience.</p>
+      <a href="#" class="btn-ad">VIEW OPTIONS <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Brand Partnerships -->
+    <div class="ad-card">
+      <div class="ad-card-header">
+        <div class="ad-icon-circle"><i class="fas fa-star"></i></div>
+        <div class="ad-card-title">BRAND PARTNERSHIPS</div>
+      </div>
+      <div class="ad-card-img">
+        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=600&q=80" alt="Brand Partnerships"/>
+      </div>
+      <p>Collaborate on content, events and takeovers that create real impact and visibility.</p>
+      <a href="#" class="btn-ad">LET'S PARTNER <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <a href="#" class="media-kit-link">
+    <i class="fas fa-download"></i> DOWNLOAD DETAILED MEDIA KIT (PDF)
+  </a>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="how-it-works">
+  <div class="section-label">SIMPLE PROCESS</div>
+  <h2>HOW IT WORKS</h2>
+  <div class="hiw-divider"></div>
+
+  <div class="steps-row">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-icon"><i class="fas fa-comments"></i></div>
+        <h4>TALK TO US</h4>
+        <p>Tell us about your brand and campaign goals.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-icon"><i class="fas fa-file-alt"></i></div>
+        <h4>WE PLAN</h4>
+        <p>We create a tailored advertising solution for you.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-icon"><i class="fas fa-bullhorn"></i></div>
+        <h4>WE LAUNCH</h4>
+        <p>We bring your brand to life across our platform.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-icon"><i class="fas fa-chart-line"></i></div>
+        <h4>YOU GROW</h4>
+        <p>Reach the right audience. Drive real results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA / CONTACT ═══ -->
+<div class="cta-band">
+  <div class="cta-left">
+    <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&q=80" alt="4TEEN Magazine"/>
+    <div class="cta-logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+  </div>
+  <div class="cta-middle">
+    <h2>LET'S CREATE SOMETHING ICONIC.</h2>
+    <div class="cta-divider"></div>
+    <p>Ready to advertise with 4TEEN? Get in touch with our team today.</p>
+  </div>
+  <div class="cta-right">
+    <div class="contact-item">
+      <div class="c-icon"><i class="far fa-envelope"></i></div>
+      <div class="c-text">advertise@4teenmagazine.com</div>
+    </div>
+    <div class="contact-item">
+      <div class="c-icon"><i class="fas fa-phone"></i></div>
+      <div class="c-text">+255 713 123 456</div>
+    </div>
+    <div class="contact-item">
+      <div class="c-icon"><i class="fas fa-globe"></i></div>
+      <div class="c-text">4teenmag.com/advertise</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+      <p>A platform for African youth culture, creativity, and bold expression.<br>Based in Tanzania.</p>
+      <div class="brand-socials">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="far fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="4teen-stories.html">Stories</a><a href="#">Music</a><a href="#">Culture</a>
+      <a href="#">Art</a><a href="#">Photography</a><a href="#">Quick Interviews</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="4teen-about.html">About Us</a><a href="#">Our Team</a>
+      <a href="#">Submissions</a><a href="#">Advertise</a><a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">FAQs</a><a href="#">Shipping &amp; Delivery</a>
+      <a href="#">Returns &amp; Exchanges</a>
+      <a href="#">Terms &amp; Conditions</a><a href="#">Privacy Policy</a>
+    </div>
+    <div class="footer-col footer-nl">
+      <h4>JOIN THE MOVEMENT</h4>
+      <p>Get the latest stories, opportunities and updates straight to your inbox.</p>
+      <div class="footer-nl-form">
+        <input type="email" id="footerEmail" placeholder="Enter your email"/>
+        <button id="footerBtn">SUBSCRIBE <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 4TEEN Magazine. All Rights Reserved.</span>
+    <span>Made in <span class="highlight">Tanzania</span>. For the World.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  /* ── Theme Toggle ── */
+  const html = document.documentElement;
+  const toggleBtn = document.getElementById('themeToggle');
+  const icon = document.getElementById('themeIcon');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    icon.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    localStorage.setItem('4teen-theme', t);
+  }
+  applyTheme(localStorage.getItem('4teen-theme') || 'light');
+  toggleBtn.addEventListener('click', () => applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+  /* ── Animated Counters ── */
+  const finals = ['500K+', '250K+', '70%', '65%', '100+'];
+  const statEls = document.querySelectorAll('.a-number');
+  let counted = false;
+
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !counted) {
+        counted = true;
+        statEls.forEach((el, i) => {
+          const raw = finals[i];
+          const numStr = raw.replace(/[^0-9]/g, '');
+          const suffix = raw.replace(/[0-9]/g, '');
+          const target = parseInt(numStr);
+          let cur = 0;
+          const inc = Math.ceil(target / 60);
+          const timer = setInterval(() => {
+            cur = Math.min(cur + inc, target);
+            el.textContent = (i === 0 ? cur + 'K' : cur) + suffix.replace(/K/, '');
+            if (cur >= target) {
+              el.textContent = raw;
+              clearInterval(timer);
+            }
+          }, 22);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const audienceBar = document.querySelector('.audience-bar');
+  if (audienceBar) counterObs.observe(audienceBar);
+
+  /* ── Scroll Reveal ── */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reason-item, .ad-card, .step, .contact-item, .mvp-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(22px)';
+    el.style.transition = 'opacity .55s ease, transform .55s ease';
+    obs.observe(el);
+  });
+
+  /* ── Newsletter ── */
+  function setupNewsletter(btnId, inputId) {
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(inputId);
+      if (input.value.includes('@')) {
+        input.value = '';
+        input.placeholder = "✓ You're subscribed!";
+        setTimeout(() => { input.placeholder = 'Enter your email'; }, 3000);
+      } else {
+        input.style.borderColor = 'var(--red)';
+        setTimeout(() => { input.style.borderColor = ''; }, 1500);
+      }
+    });
+  }
+  setupNewsletter('footerBtn', 'footerEmail');
+</script>
+</body>
+</html>

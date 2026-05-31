@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>4TEEN Magazine – Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ══════════════════════════════════════
+       THEME VARIABLES
+    ══════════════════════════════════════ */
+    :root, [data-theme="light"] {
+      --red:#E8130A; --bg:#ffffff; --bg-alt:#f5f5f5; --bg-dark:#0a0a0a;
+      --fg:#0a0a0a; --fg-muted:#666666; --border:#e0e0e0; --border-strong:#0a0a0a;
+      --card-bg:#ffffff; --hero-bg:#f0ece8; --sidebar-bg:#ffffff;
+      --badge-new:#0a0a0a; --badge-best:#E8130A; --badge-excl:#1a1a1a; --badge-bundle:#555;
+      --nl-bg:#f5f5f5; --trust-bg:#f5f5f5;
+    }
+    [data-theme="dark"] {
+      --red:#FF2D23; --bg:#0a0a0a; --bg-alt:#141414; --bg-dark:#000000;
+      --fg:#f0f0f0; --fg-muted:#999999; --border:#2a2a2a; --border-strong:#f0f0f0;
+      --card-bg:#141414; --hero-bg:#111111; --sidebar-bg:#141414;
+      --badge-new:#f0f0f0; --badge-best:#FF2D23; --badge-excl:#333; --badge-bundle:#666;
+      --nl-bg:#141414; --trust-bg:#141414;
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;transition:background .35s,color .35s;}
+    a{text-decoration:none;color:inherit;}
+    img{display:block;width:100%;}
+
+    /* THEME TOGGLE */
+    .theme-toggle{position:fixed;bottom:30px;right:30px;z-index:9999;width:52px;height:52px;border-radius:50%;background:var(--bg-dark);color:#fff;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.3);transition:background .3s,color .3s,transform .2s;}
+    [data-theme="dark"] .theme-toggle{background:#f0f0f0;color:#0a0a0a;}
+    .theme-toggle:hover{transform:scale(1.1);}
+
+    /* TOP BAR */
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 40px;background:var(--bg);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s;}
+    .topbar .socials a{margin-right:14px;font-size:15px;color:var(--fg);transition:color .2s;}
+    .topbar .socials a:hover{color:var(--red);}
+    .topbar .logo{font-weight:900;font-size:38px;letter-spacing:2px;text-align:center;line-height:1;color:var(--fg);}
+    .topbar .logo span{color:var(--red);}
+    .topbar .logo small{display:block;font-weight:700;font-size:11px;letter-spacing:6px;color:var(--fg);}
+    .topbar .right{display:flex;align-items:center;gap:16px;font-weight:600;font-size:13px;color:var(--fg);}
+    .cart-btn{position:relative;cursor:pointer;}
+    .cart-count{position:absolute;top:-8px;right:-8px;width:18px;height:18px;background:var(--red);color:#fff;border-radius:50%;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+    /* NAV */
+    nav.main-nav{display:flex;align-items:center;justify-content:center;gap:40px;padding:14px 40px;background:var(--bg);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s;}
+    nav.main-nav a{font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--fg);position:relative;padding-bottom:4px;transition:color .2s;}
+    nav.main-nav a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--red);transition:width .3s;}
+    nav.main-nav a:hover::after,nav.main-nav a.active::after{width:100%;}
+    nav.main-nav a.active{color:var(--red);}
+
+    /* HERO */
+    .hero-banner{position:relative;overflow:hidden;min-height:420px;background:var(--hero-bg);display:grid;grid-template-columns:1fr 1fr;transition:background .35s;}
+    .hero-left{padding:64px 40px 64px 60px;display:flex;flex-direction:column;justify-content:center;z-index:2;}
+    .hero-label{font-weight:700;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:18px;}
+    .hero-banner h1{font-weight:900;font-size:clamp(36px,5.5vw,68px);line-height:.88;color:var(--fg);margin-bottom:0;transition:color .35s;}
+    .hero-divider{width:52px;height:3px;background:var(--red);margin:20px 0;}
+    .hero-banner p{font-size:15px;color:var(--fg-muted);line-height:1.7;max-width:360px;margin-bottom:30px;}
+    .btn-shop-all{display:inline-flex;align-items:center;gap:12px;background:var(--bg-dark);color:#fff;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:14px 24px;border:none;cursor:pointer;transition:background .2s,color .2s;}
+    [data-theme="dark"] .btn-shop-all{background:#f0f0f0;color:#0a0a0a;}
+    .btn-shop-all:hover{background:var(--red);color:#fff;}
+    .hero-right{position:relative;z-index:2;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:20px;}
+    .hero-right img{width:90%;max-width:480px;object-fit:contain;transition:transform .5s;}
+    .hero-right:hover img{transform:scale(1.03);}
+
+    /* SHOP LAYOUT */
+    .shop-layout{display:grid;grid-template-columns:200px 1fr;padding:48px 60px;gap:0;background:var(--bg);transition:background .35s;}
+
+    /* CATEGORY SIDEBAR */
+    .cat-sidebar{padding-right:36px;border-right:1px solid var(--border);transition:border-color .35s;}
+    .cat-sidebar h3{font-weight:900;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--fg);margin-bottom:20px;}
+    .cat-sidebar ul{list-style:none;padding:0;margin:0;}
+    .cat-sidebar ul li{margin-bottom:4px;}
+    .cat-sidebar ul li a{display:block;font-size:13px;font-weight:600;color:var(--fg-muted);padding:8px 0 8px 14px;border-left:2px solid transparent;transition:color .2s,border-color .2s;}
+    .cat-sidebar ul li a:hover,.cat-sidebar ul li a.active{color:var(--red);border-left-color:var(--red);}
+    .cat-sidebar ul li a.active{font-weight:700;}
+
+    /* Trust badges in sidebar */
+    .trust-badges{margin-top:40px;padding-top:28px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:20px;transition:border-color .35s;}
+    .trust-item{display:flex;align-items:flex-start;gap:12px;}
+    .trust-item .t-icon{font-size:18px;color:var(--fg);flex-shrink:0;margin-top:2px;}
+    .trust-item h5{font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--fg);margin-bottom:2px;}
+    .trust-item p{font-size:11px;color:var(--fg-muted);line-height:1.5;}
+
+    /* PRODUCTS AREA */
+    .products-area{padding-left:40px;}
+    .products-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+    .products-header h2{font-weight:900;font-size:22px;letter-spacing:2px;text-transform:uppercase;color:var(--fg);}
+    .sort-right{display:flex;align-items:center;gap:10px;}
+    .sort-label{font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--fg-muted);}
+    .sort-select{font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;border:none;outline:none;cursor:pointer;background:transparent;color:var(--fg);letter-spacing:1px;appearance:none;-webkit-appearance:none;}
+
+    /* Products grid */
+    .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+
+    /* Product Card */
+    .product-card{background:var(--card-bg);border:1px solid var(--border);cursor:pointer;position:relative;transition:background .35s,border-color .35s,transform .3s,box-shadow .3s;}
+    .product-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.1);}
+    [data-theme="dark"] .product-card:hover{box-shadow:0 16px 40px rgba(0,0,0,.5);}
+
+    /* Badge */
+    .product-badge{position:absolute;top:12px;left:12px;z-index:3;font-weight:700;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 8px;color:#fff;}
+    .badge-new{background:var(--badge-new);}
+    .badge-best{background:var(--badge-best);}
+    .badge-exclusive{background:var(--badge-excl);}
+    .badge-bundle{background:var(--badge-bundle);}
+    [data-theme="dark"] .badge-new{color:#0a0a0a;}
+
+    /* Wishlist */
+    .wishlist-btn{position:absolute;top:12px;right:12px;z-index:3;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;color:var(--fg-muted);transition:background .2s,color .2s;}
+    [data-theme="dark"] .wishlist-btn{background:rgba(30,30,30,.9);color:var(--fg-muted);}
+    .wishlist-btn:hover,.wishlist-btn.active{color:var(--red);}
+    .wishlist-btn.active{color:var(--red);}
+
+    /* Product image */
+    .product-img{overflow:hidden;aspect-ratio:1/1;background:var(--bg-alt);transition:background .35s;}
+    .product-img img{width:100%;height:100%;object-fit:cover;transition:transform .45s;}
+    .product-card:hover .product-img img{transform:scale(1.05);}
+
+    /* Product info */
+    .product-info{padding:16px;}
+    .product-name{font-weight:700;font-size:13px;color:var(--fg);margin-bottom:6px;line-height:1.3;transition:color .35s;}
+    .product-card:hover .product-name{color:var(--red);}
+    .product-price{font-weight:800;font-size:14px;color:var(--fg);margin-bottom:10px;}
+    .product-price .old-price{font-weight:600;font-size:12px;color:var(--fg-muted);text-decoration:line-through;margin-left:6px;}
+
+    /* Color swatches */
+    .color-swatches{display:flex;gap:6px;margin-bottom:14px;}
+    .swatch{width:16px;height:16px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:border-color .2s,transform .2s;}
+    .swatch:hover,.swatch.active{border-color:var(--fg);transform:scale(1.15);}
+    .swatch.black{background:#0a0a0a;}
+    .swatch.white{background:#ffffff;border:1px solid #ccc;}
+    .swatch.gray{background:#888888;}
+    .swatch.beige{background:#d4b896;}
+    .swatch.sand{background:#c4a882;}
+
+    /* Add to cart btn */
+    .btn-add-cart{width:100%;background:var(--bg-dark);color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;border:none;padding:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s;}
+    [data-theme="dark"] .btn-add-cart{background:#f0f0f0;color:#0a0a0a;}
+    .btn-add-cart:hover{background:var(--red);color:#fff!important;}
+
+    /* View All */
+    .view-all-wrap{text-align:center;margin-top:40px;}
+    .btn-view-all{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--border-strong);padding:14px 40px;color:var(--fg);font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;background:transparent;transition:background .2s,color .2s,border-color .35s;}
+    .btn-view-all:hover{background:var(--red);color:#fff;border-color:var(--red);}
+
+    /* WHY SHOP */
+    .why-shop{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg);transition:background .35s,border-color .35s;}
+    .why-item{padding:36px 36px;border-right:1px solid var(--border);display:flex;align-items:flex-start;gap:18px;transition:border-color .35s;}
+    .why-item:last-child{border-right:none;}
+    .why-item .w-icon{font-size:26px;color:var(--fg);flex-shrink:0;margin-top:2px;transition:color .35s;}
+    .why-item h4{font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--fg);margin-bottom:6px;}
+    .why-item p{font-size:12px;color:var(--fg-muted);line-height:1.6;}
+
+    /* NEWSLETTER */
+    .newsletter-strip{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:48px 60px;background:var(--nl-bg);transition:background .35s,border-color .35s;}
+    .newsletter-strip .nl-text h2{font-weight:900;font-size:clamp(22px,3vw,34px);color:var(--fg);text-transform:uppercase;line-height:1;margin-bottom:6px;}
+    .newsletter-strip .nl-text p{font-size:13px;color:var(--fg-muted);}
+    .newsletter-strip .nl-form{display:flex;flex:1;max-width:560px;}
+    .newsletter-strip .nl-form input{flex:1;border:1px solid var(--border);border-right:none;background:var(--bg);color:var(--fg);font-family:'Poppins',sans-serif;font-size:13px;padding:14px 18px;outline:none;transition:border-color .2s,background .35s,color .35s;}
+    .newsletter-strip .nl-form input:focus{border-color:var(--red);}
+    .newsletter-strip .nl-form button{background:var(--bg-dark);color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;border:none;padding:14px 24px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .2s;}
+    [data-theme="dark"] .newsletter-strip .nl-form button{background:#f0f0f0;color:#0a0a0a;}
+    .newsletter-strip .nl-form button:hover{background:var(--red);color:#fff;}
+
+    /* FOOTER */
+    footer{padding:60px 60px 30px;border-top:2px solid var(--border-strong);background:var(--bg);transition:background .35s,border-color .35s;}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+    .footer-brand .logo{font-weight:900;font-size:34px;color:var(--fg);}
+    .footer-brand .logo span{color:var(--red);}
+    .footer-brand small{display:block;font-weight:700;font-size:10px;letter-spacing:5px;margin-bottom:14px;color:var(--fg);}
+    .footer-brand p{font-size:13px;color:var(--fg-muted);line-height:1.7;}
+    .footer-col h4{font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;color:var(--fg);}
+    .footer-col a{display:block;font-size:13px;color:var(--fg-muted);margin-bottom:8px;transition:color .2s;}
+    .footer-col a:hover{color:var(--red);}
+    .footer-socials{display:flex;gap:16px;margin-top:16px;}
+    .footer-socials a{font-size:16px;color:var(--fg);transition:color .2s;}
+    .footer-socials a:hover{color:var(--red);}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid var(--border);font-weight:700;font-size:12px;color:var(--fg-muted);transition:border-color .35s;}
+    .footer-bottom .highlight{color:var(--red);}
+
+    /* Hidden products */
+    .product-card.hidden{display:none!important;}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+    .hero-label{animation:fadeUp .6s ease both;}
+    .hero-banner h1{animation:fadeUp .65s .08s ease both;}
+    .hero-divider{animation:fadeUp .65s .15s ease both;}
+    .hero-banner p{animation:fadeUp .65s .22s ease both;}
+    .btn-shop-all{animation:fadeUp .65s .3s ease both;}
+
+    @media(max-width:1200px){.products-grid{grid-template-columns:repeat(3,1fr);}}
+    @media(max-width:992px){
+      .topbar,nav.main-nav,.newsletter-strip,footer{padding-left:20px;padding-right:20px;}
+      nav.main-nav{gap:14px;flex-wrap:wrap;}
+      .hero-banner{grid-template-columns:1fr;}
+      .hero-left{padding:48px 24px;}
+      .hero-right{height:300px;}
+      .shop-layout{grid-template-columns:1fr;padding:32px 20px;}
+      .cat-sidebar{padding-right:0;border-right:none;border-bottom:1px solid var(--border);padding-bottom:28px;margin-bottom:32px;}
+      .cat-sidebar ul{display:flex;flex-wrap:wrap;gap:8px;}
+      .cat-sidebar ul li a{padding:6px 14px;border:1px solid var(--border);border-left:2px solid transparent;}
+      .trust-badges{flex-direction:row;flex-wrap:wrap;}
+      .products-area{padding-left:0;}
+      .products-grid{grid-template-columns:repeat(2,1fr);}
+      .why-shop{grid-template-columns:repeat(2,1fr);}
+      .why-item:nth-child(2){border-right:none;}
+      .why-item:nth-child(3){border-right:1px solid var(--border);}
+      .footer-top{grid-template-columns:1fr 1fr;}
+      .newsletter-strip{flex-direction:column;align-items:flex-start;}
+      .newsletter-strip .nl-form{max-width:100%;width:100%;}
+    }
+    @media(max-width:576px){
+      .topbar .logo{font-size:26px;}
+      .products-grid{grid-template-columns:1fr 1fr;}
+      .why-shop{grid-template-columns:1fr;}
+      .why-item{border-right:none;border-bottom:1px solid var(--border);}
+      .footer-top{grid-template-columns:1fr;}
+      .theme-toggle{bottom:20px;right:20px;}
+      footer{padding:40px 20px 20px;}
+    }
+  </style>
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle" title="Toggle dark / light mode">
+  <i class="fas fa-moon" id="themeIcon"></i>
+</button>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="socials">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-x-twitter"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="far fa-envelope"></i></a>
+  </div>
+  <div class="logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+  <div class="right">
+    <span><i class="fas fa-location-dot" style="color:var(--red)"></i> DAR ES SALAAM, TANZANIA</span>
+    <a href="#"><i class="fas fa-search"></i></a>
+    <div class="cart-btn" id="cartBtn">
+      <i class="fas fa-shopping-bag" style="font-size:18px;"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="main-nav">
+  <a href="4teen-magazine.html">HOME</a>
+  <a href="4teen-stories.html">STORIES</a>
+  <a href="4teen-music.html">MUSIC</a>
+  <a href="4teen-culture.html">CULTURE</a>
+  <a href="4teen-art.html">ART</a>
+  <a href="4teen-photography.html">PHOTOGRAPHY</a>
+  <a href="4teen-quickinterview.html">QUICK INTERVIEWS</a>
+  <a href="4teen-issues.html">ISSUES</a>
+  <a href="4teen-about.html">ABOUT</a>
+  <a href="4teen-shop.html" class="active">SHOP</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero-banner">
+  <div class="hero-left">
+    <div class="hero-label">SHOP</div>
+    <h1>WEAR THE CULTURE.<br>SUPPORT THE MOVEMENT.</h1>
+    <div class="hero-divider"></div>
+    <p>Official 4TEEN Magazine merchandise.<br>Designed for the youth. Inspired by our stories.</p>
+    <a href="#products" class="btn-shop-all">SHOP ALL PRODUCTS <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=700&q=85" alt="4TEEN Merch"/>
+  </div>
+</section>
+
+<!-- SHOP LAYOUT -->
+<div class="shop-layout" id="products">
+
+  <!-- Category Sidebar -->
+  <aside class="cat-sidebar">
+    <h3>SHOP BY CATEGORY</h3>
+    <ul>
+      <li><a href="#" class="active" data-cat="all">All Products</a></li>
+      <li><a href="#" data-cat="tshirts">T-Shirts</a></li>
+      <li><a href="#" data-cat="hoodies">Hoodies</a></li>
+      <li><a href="#" data-cat="hats">Hats &amp; Caps</a></li>
+      <li><a href="#" data-cat="accessories">Accessories</a></li>
+      <li><a href="#" data-cat="magazines">Magazines</a></li>
+      <li><a href="#" data-cat="bundles">Bundles</a></li>
+      <li><a href="#" data-cat="new">New Arrivals</a></li>
+      <li><a href="#" data-cat="best">Best Sellers</a></li>
+    </ul>
+
+    <!-- Trust Badges -->
+    <div class="trust-badges">
+      <div class="trust-item">
+        <div class="t-icon"><i class="fas fa-truck"></i></div>
+        <div>
+          <h5>WORLDWIDE SHIPPING</h5>
+          <p>Delivering culture to your doorstep.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="t-icon"><i class="fas fa-shield-alt"></i></div>
+        <div>
+          <h5>SECURE PAYMENT</h5>
+          <p>Shop with confidence using trusted methods.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="t-icon"><i class="fas fa-undo"></i></div>
+        <div>
+          <h5>EASY RETURNS</h5>
+          <p>Not satisfied? We've got you covered.</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Products Area -->
+  <div class="products-area">
+    <div class="products-header">
+      <h2>FEATURED PRODUCTS</h2>
+      <div class="sort-right">
+        <span class="sort-label">SORT BY:</span>
+        <select class="sort-select" id="sortSelect">
+          <option value="popular">POPULAR</option>
+          <option value="new">NEWEST</option>
+          <option value="price-low">PRICE: LOW</option>
+          <option value="price-high">PRICE: HIGH</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+
+      <!-- Product 1 – Black Tee -->
+      <div class="product-card" data-cat="tshirts new" data-price="35000" data-index="1">
+        <span class="product-badge badge-new">NEW</span>
+        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80" alt="4TEEN Logo Tee Black"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">4TEEN Logo Tee – Black</div>
+          <div class="product-price">TZS 35,000</div>
+          <div class="color-swatches">
+            <span class="swatch black active"></span>
+            <span class="swatch white"></span>
+          </div>
+          <button class="btn-add-cart" data-name="4TEEN Logo Tee – Black" data-price="35000"><i class="fas fa-shopping-bag"></i> ADD TO CART</button>
+        </div>
+      </div>
+
+      <!-- Product 2 – White Tee -->
+      <div class="product-card" data-cat="tshirts best" data-price="35000" data-index="2">
+        <span class="product-badge badge-best">BEST SELLER</span>
+        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80" alt="Voice of The Identity Tee White"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Voice of The Identity Tee – White</div>
+          <div class="product-price">TZS 35,000</div>
+          <div class="color-swatches">
+            <span class="swatch white active"></span>
+            <span class="swatch black"></span>
+          </div>
+          <button class="btn-add-cart" data-name="Voice of The Identity Tee – White" data-price="35000"><i class="fas fa-shopping-bag"></i> ADD TO CART</button>
+        </div>
+      </div>
+
+      <!-- Product 3 – Hoodie -->
+      <div class="product-card" data-cat="hoodies new" data-price="75000" data-index="3">
+        <span class="product-badge badge-new">NEW</span>
+        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&q=80" alt="4TEEN Logo Hoodie Black"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">4TEEN Logo Hoodie – Black</div>
+          <div class="product-price">TZS 75,000</div>
+          <div class="color-swatches">
+            <span class="swatch black active"></span>
+            <span class="swatch gray"></span>
+          </div>
+          <button class="btn-add-cart" data-name="4TEEN Logo Hoodie – Black" data-price="75000"><i class="fas fa-shopping-bag"></i> ADD TO CART</button>
+        </div>
+      </div>
+
+      <!-- Product 4 – Cap -->
+      <div class="product-card" data-cat="hats best" data-price="30000" data-index="4">
+        <span class="product-badge badge-best">BEST SELLER</span>
+        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&q=80" alt="4TEEN Dad Cap Black"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">4TEEN Dad Cap – Black</div>
+          <div class="product-price">TZS 30,000</div>
+          <div class="color-swatches">
+            <span class="swatch black active"></span>
+            <span class="swatch beige"></span>
+            <span class="swatch gray"></span>
+          </div>
+          <button class="btn-add-cart" data-name="4TEEN Dad Cap – Black" data-price="30000"><i class="fas fa-shopping-bag"></i> ADD TO CART</button>
+        </div>
+      </div>
+
+      <!-- Product 5 – Tote Bag -->
+      <div class="product-card" data-cat="accessories new" data-price="25000" data-index="5">
+        <span class="product-badge badge-new">NEW</span>
+        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600&q=80" alt="4TEEN Tote Bag Black"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">4TEEN Tote Bag – Black</div>
+          <div class="product-price">TZS 25,000</div>
+          <div class="color-swatches">
+            <span class="swatch black active"></span>
+            <span class="swatch sand"></span>
+          </div>
+          <button class="btn-add-cart" data-name="4TEEN Tote Bag – Black" data-price="25000"><i class="fas fa-shopping-bag"></i> ADD TO CART</button>
+        </div>
+      </div>
+
+      <!-- Product 6 – Magazine -->
+      <div class="product-card" data-cat="magazines" data-price="15000" data-index="6">
+        <span class="product-badge badge-exclusive">EXCLUSIVE</span>
+        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1584999734482-0361aecad844?w=600&q=80" alt="4TEEN Magazine Issue 01"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">4TEEN Magazine – Issue 01</div>
+          <div class="product-price">TZS 15,000</div>
+          <div class="color-swatches" style="height:22px;"></div>
+          <button class="btn-add-cart" data-name="4TEEN Magazine – Issue 01" data-price="15000"><i class="fas fa-shopping-bag"></i> ADD TO CART</button>
+        </div>
+      </div>
+
+      <!-- Product 7 – Socks -->
+      <div class="product-card" data-cat="accessories new" data-price="12000" data-index="7">
+        <span class="product-badge badge-new">NEW</span>
+        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=600&q=80" alt="4TEEN Socks Black"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">4TEEN Socks – Black</div>
+          <div class="product-price">TZS 12,000</div>
+          <div class="color-swatches">
+            <span class="swatch black active"></span>
+          </div>
+          <button class="btn-add-cart" data-name="4TEEN Socks – Black" data-price="12000"><i class="fas fa-shopping-bag"></i> ADD TO CART</button>
+        </div>
+      </div>
+
+      <!-- Product 8 – Bundle -->
+      <div class="product-card" data-cat="bundles" data-price="110000" data-index="8">
+        <span class="product-badge badge-bundle">BUNDLE</span>
+        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80" alt="The Ultimate 4TEEN Bundle"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">The Ultimate 4TEEN Bundle</div>
+          <div class="product-price">TZS 110,000 <span class="old-price">TZS 125,000</span></div>
+          <div class="color-swatches" style="height:22px;"></div>
+          <button class="btn-add-cart" data-name="The Ultimate 4TEEN Bundle" data-price="110000"><i class="fas fa-shopping-bag"></i> ADD TO CART</button>
+        </div>
+      </div>
+
+    </div><!-- /products-grid -->
+
+    <div class="view-all-wrap">
+      <button class="btn-view-all" id="viewAllBtn">VIEW ALL PRODUCTS <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+</div><!-- /shop-layout -->
+
+<!-- WHY SHOP -->
+<div class="why-shop">
+  <div class="why-item">
+    <div class="w-icon"><i class="fas fa-medal"></i></div>
+    <div>
+      <h4>PREMIUM QUALITY</h4>
+      <p>High quality materials made to last.</p>
+    </div>
+  </div>
+  <div class="why-item">
+    <div class="w-icon"><i class="fas fa-tshirt"></i></div>
+    <div>
+      <h4>CULTURE FIRST</h4>
+      <p>Every piece represents our stories.</p>
+    </div>
+  </div>
+  <div class="why-item">
+    <div class="w-icon"><i class="fas fa-heart"></i></div>
+    <div>
+      <h4>SUPPORT 4TEEN</h4>
+      <p>Your purchase helps us create more content that inspires.</p>
+    </div>
+  </div>
+  <div class="why-item">
+    <div class="w-icon"><i class="fas fa-globe-africa"></i></div>
+    <div>
+      <h4>GLOBAL COMMUNITY</h4>
+      <p>Join a movement of young creatives worldwide.</p>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter-strip">
+  <div class="nl-text">
+    <h2>STAY CONNECTED.</h2>
+    <p>Get the latest drops, exclusive offers and stories straight to your inbox.</p>
+  </div>
+  <div class="nl-form">
+    <input type="email" id="nlEmail" placeholder="Enter your email"/>
+    <button id="nlBtn">SUBSCRIBE <i class="fas fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+      <p>A platform for African youth culture, creativity, and bold expression.<br>Based in Tanzania.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="4teen-stories.html">Stories</a><a href="4teen-music.html">Music</a>
+      <a href="4teen-culture.html">Culture</a><a href="#">Art</a>
+      <a href="4teen-photography.html">Photography</a><a href="4teen-quickinterview.html">Quick Interviews</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="4teen-about.html">About Us</a><a href="#">Our Team</a>
+      <a href="#">Submissions</a><a href="4teen-advertise.html">Advertise</a><a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">FAQs</a><a href="#">Shipping &amp; Delivery</a>
+      <a href="#">Returns &amp; Exchanges</a><a href="#">Terms &amp; Conditions</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="far fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 4TEEN Magazine. All Rights Reserved.</span>
+    <span>Made in <span class="highlight">Tanzania</span>. For the World.</span>
+  </div>
+</footer>
+
+<!-- CART TOAST -->
+<div id="cartToast" style="position:fixed;bottom:100px;right:30px;background:var(--bg-dark);color:#fff;padding:12px 20px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;z-index:9998;opacity:0;transition:opacity .3s;pointer-events:none;display:flex;align-items:center;gap:10px;">
+  <i class="fas fa-check-circle" style="color:#4caf50;"></i>
+  <span id="toastMsg">Item added to cart!</span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  /* ── Theme ── */
+  const html=document.documentElement,toggleBtn=document.getElementById('themeToggle'),icon=document.getElementById('themeIcon');
+  function applyTheme(t){html.setAttribute('data-theme',t);icon.className=t==='dark'?'fas fa-sun':'fas fa-moon';localStorage.setItem('4teen-theme',t);}
+  applyTheme(localStorage.getItem('4teen-theme')||'dark');
+  toggleBtn.addEventListener('click',()=>applyTheme(html.getAttribute('data-theme')==='dark'?'light':'dark'));
+
+  /* ── Cart ── */
+  let cartCount=0;
+  const cartCountEl=document.getElementById('cartCount');
+  const toast=document.getElementById('cartToast');
+  const toastMsg=document.getElementById('toastMsg');
+
+  function showToast(name){
+    toastMsg.textContent=name+' added to cart!';
+    toast.style.opacity='1';
+    setTimeout(()=>{toast.style.opacity='0';},2500);
+  }
+
+  document.querySelectorAll('.btn-add-cart').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      cartCount++;
+      cartCountEl.textContent=cartCount;
+      cartCountEl.style.transform='scale(1.4)';
+      setTimeout(()=>{cartCountEl.style.transform='scale(1)';},300);
+      showToast(btn.dataset.name);
+    });
+  });
+
+  /* ── Wishlist toggle ── */
+  document.querySelectorAll('.wishlist-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      btn.classList.toggle('active');
+      const i=btn.querySelector('i');
+      i.className=btn.classList.contains('active')?'fas fa-heart':'far fa-heart';
+    });
+  });
+
+  /* ── Color swatches ── */
+  document.querySelectorAll('.color-swatches').forEach(group=>{
+    group.querySelectorAll('.swatch').forEach(sw=>{
+      sw.addEventListener('click',()=>{
+        group.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));
+        sw.classList.add('active');
+      });
+    });
+  });
+
+  /* ── Category Filter ── */
+  document.querySelectorAll('.cat-sidebar ul li a').forEach(link=>{
+    link.addEventListener('click',e=>{
+      e.preventDefault();
+      document.querySelectorAll('.cat-sidebar ul li a').forEach(l=>l.classList.remove('active'));
+      link.classList.add('active');
+      const cat=link.dataset.cat;
+      document.querySelectorAll('.product-card').forEach(card=>{
+        card.style.display=(cat==='all'||card.dataset.cat.includes(cat))?'':'none';
+      });
+    });
+  });
+
+  /* ── Sort ── */
+  document.getElementById('sortSelect').addEventListener('change',function(){
+    const grid=document.getElementById('productsGrid');
+    const cards=[...grid.querySelectorAll('.product-card')];
+    cards.sort((a,b)=>{
+      if(this.value==='price-low') return parseInt(a.dataset.price)-parseInt(b.dataset.price);
+      if(this.value==='price-high') return parseInt(b.dataset.price)-parseInt(a.dataset.price);
+      if(this.value==='new') return parseInt(b.dataset.index)-parseInt(a.dataset.index);
+      return parseInt(a.dataset.index)-parseInt(b.dataset.index);
+    });
+    cards.forEach(c=>grid.appendChild(c));
+  });
+
+  /* ── View All ── */
+  document.getElementById('viewAllBtn').addEventListener('click',function(){
+    document.querySelectorAll('.product-card').forEach(card=>{
+      card.style.display='';
+      card.style.opacity='0';
+      card.style.transform='translateY(20px)';
+      requestAnimationFrame(()=>{
+        card.style.transition='opacity .4s ease,transform .4s ease';
+        card.style.opacity='1';
+        card.style.transform='translateY(0)';
+      });
+    });
+    this.style.display='none';
+  });
+
+  /* ── Newsletter ── */
+  document.getElementById('nlBtn').addEventListener('click',()=>{
+    const input=document.getElementById('nlEmail');
+    if(input.value.includes('@')){input.value='';input.placeholder="✓ You're subscribed!";setTimeout(()=>{input.placeholder='Enter your email';},3000);}
+    else{input.style.borderColor='var(--red)';setTimeout(()=>{input.style.borderColor='';},1500);}
+  });
+
+  /* ── Scroll Reveal ── */
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';obs.unobserve(e.target);}
+    });
+  },{threshold:0.08});
+  document.querySelectorAll('.product-card,.why-item,.trust-item').forEach(el=>{
+    el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .5s ease,transform .5s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>

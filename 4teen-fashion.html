@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>4TEEN Magazine – Fashion</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ══════════════════════════════════════
+       THEME VARIABLES
+    ══════════════════════════════════════ */
+    :root, [data-theme="light"] {
+      --red:           #E8130A;
+      --bg:            #ffffff;
+      --bg-alt:        #f5f5f5;
+      --bg-dark:       #0a0a0a;
+      --fg:            #0a0a0a;
+      --fg-muted:      #666666;
+      --border:        #e0e0e0;
+      --border-strong: #0a0a0a;
+      --card-bg:       #ffffff;
+      --hero-bg:       #f0ece8;
+      --sidebar-bg:    #ffffff;
+      --promo-bg:      #0a0a0a;
+      --watermark:     rgba(232,19,10,0.07);
+      --nl-bg:         #f5f5f5;
+    }
+    [data-theme="dark"] {
+      --red:           #FF2D23;
+      --bg:            #0a0a0a;
+      --bg-alt:        #141414;
+      --bg-dark:       #000000;
+      --fg:            #f0f0f0;
+      --fg-muted:      #999999;
+      --border:        #2a2a2a;
+      --border-strong: #f0f0f0;
+      --card-bg:       #141414;
+      --hero-bg:       #111111;
+      --sidebar-bg:    #141414;
+      --promo-bg:      #1a1a1a;
+      --watermark:     rgba(255,45,35,0.07);
+      --nl-bg:         #141414;
+    }
+
+    /* ══════════════════════════════════════
+       BASE
+    ══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg); color: var(--fg);
+      overflow-x: hidden;
+      transition: background .35s ease, color .35s ease;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; width: 100%; }
+
+    /* ══════════════════════════════════════
+       THEME TOGGLE
+    ══════════════════════════════════════ */
+    .theme-toggle {
+      position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--bg-dark); color: #fff;
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,.3);
+      transition: background .3s, color .3s, transform .2s;
+    }
+    [data-theme="dark"] .theme-toggle { background: #f0f0f0; color: #0a0a0a; }
+    .theme-toggle:hover { transform: scale(1.1); }
+
+    /* ══════════════════════════════════════
+       TOP BAR
+    ══════════════════════════════════════ */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 40px;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      transition: background .35s, border-color .35s;
+    }
+    .topbar .socials a { margin-right: 14px; font-size: 15px; color: var(--fg); transition: color .2s; }
+    .topbar .socials a:hover { color: var(--red); }
+    .topbar .logo { font-weight: 900; font-size: 38px; letter-spacing: 2px; text-align: center; line-height: 1; color: var(--fg); }
+    .topbar .logo span { color: var(--red); }
+    .topbar .logo small { display: block; font-weight: 700; font-size: 11px; letter-spacing: 6px; color: var(--fg); }
+    .topbar .right { display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 13px; color: var(--fg); }
+
+    /* ══════════════════════════════════════
+       NAV
+    ══════════════════════════════════════ */
+    nav.main-nav {
+      display: flex; align-items: center; justify-content: center;
+      gap: 40px; padding: 14px 40px;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      transition: background .35s, border-color .35s;
+    }
+    nav.main-nav a {
+      font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--fg); position: relative; padding-bottom: 4px; transition: color .2s;
+    }
+    nav.main-nav a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--red); transition: width .3s;
+    }
+    nav.main-nav a:hover::after, nav.main-nav a.active::after { width: 100%; }
+    nav.main-nav a.active { color: var(--red); }
+
+    /* ══════════════════════════════════════
+       HERO BANNER
+    ══════════════════════════════════════ */
+    .hero-banner {
+      position: relative; overflow: hidden;
+      background: var(--hero-bg);
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 440px;
+      transition: background .35s;
+    }
+    /* Big watermark text - right side */
+    .hero-watermark {
+      position: absolute; right: 0; top: 0; bottom: 0;
+      display: flex; flex-direction: column; justify-content: center;
+      font-weight: 900; font-size: clamp(80px, 14vw, 180px);
+      color: var(--watermark); line-height: .85;
+      letter-spacing: -4px; user-select: none; pointer-events: none;
+      padding-right: 20px; z-index: 1; text-transform: uppercase;
+      transition: color .35s;
+    }
+    .hero-left {
+      padding: 56px 40px 56px 60px;
+      display: flex; flex-direction: column; justify-content: center;
+      z-index: 2; position: relative;
+    }
+    .hero-label {
+      font-weight: 700; font-size: 11px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--red); margin-bottom: 20px;
+    }
+    .hero-banner h1 {
+      font-weight: 900; font-size: clamp(48px, 7vw, 92px);
+      line-height: .88; color: var(--fg); margin-bottom: 24px;
+      letter-spacing: -1px; transition: color .35s;
+    }
+    .hero-banner p {
+      font-size: 15px; color: var(--fg-muted); line-height: 1.7; max-width: 360px;
+      transition: color .35s;
+    }
+    .hero-right {
+      position: relative; z-index: 2; overflow: hidden;
+    }
+    .hero-right img {
+      height: 100%; width: 100%; object-fit: cover; object-position: center top;
+      transition: transform .5s ease;
+    }
+    .hero-right:hover img { transform: scale(1.03); }
+
+    /* ══════════════════════════════════════
+       FILTER BAR
+    ══════════════════════════════════════ */
+    .filter-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 60px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky; top: 0; z-index: 100;
+      transition: background .35s, border-color .35s;
+    }
+    .filter-tabs { display: flex; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }.filter-tabs::-webkit-scrollbar{display:none;}
+    .filter-tab {
+      font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--fg-muted); padding: 18px 20px; cursor: pointer; white-space: nowrap;
+      border: none; border-bottom: 2px solid transparent; margin-bottom: -1px;
+      background: transparent; transition: color .2s, border-color .2s;
+    }
+    .filter-tab:hover { color: var(--fg); }
+    .filter-tab.active { color: var(--red); border-bottom-color: var(--red); }
+    .sort-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .sort-label { font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--fg-muted); }
+    .sort-select {
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 13px;
+      border: none; outline: none; cursor: pointer;
+      background: transparent; color: var(--fg); letter-spacing: 1px;
+     appearance: none; -webkit-appearance: none;}
+
+    /* ══════════════════════════════════════
+       MAIN LAYOUT
+    ══════════════════════════════════════ */
+    .main-layout {
+      display: grid; grid-template-columns: 1fr 300px;
+      padding: 48px 60px;
+      background: var(--bg); gap: 0;
+      transition: background .35s;
+    }
+
+    /* ── Articles Grid ── */
+    .articles-col {
+      padding-right: 48px;
+      border-right: 1px solid var(--border);
+      transition: border-color .35s;
+    }
+    .articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 28px; }
+
+    /* Story Card */
+    .story-card { cursor: pointer; }
+    .story-card .img-wrap { overflow: hidden; aspect-ratio: 3/4; margin-bottom: 14px; }
+    .story-card .img-wrap img { height: 100%; object-fit: cover; transition: transform .45s ease; }
+    .story-card:hover .img-wrap img { transform: scale(1.06); }
+    .story-card .cat {
+      font-weight: 700; font-size: 10px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--red); margin-bottom: 6px;
+    }
+    .story-card h3 {
+      font-weight: 800; font-size: 17px; line-height: 1.25;
+      color: var(--fg); margin-bottom: 8px; transition: color .2s;
+    }
+    .story-card:hover h3 { color: var(--red); }
+    .story-card .excerpt { font-size: 12px; color: var(--fg-muted); line-height: 1.65; margin-bottom: 12px; }
+    .story-card .meta {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--border); padding-top: 10px;
+      font-size: 11px; color: var(--fg-muted); font-weight: 600;
+      transition: border-color .35s;
+    }
+    .story-card .meta .date-read { display: flex; gap: 8px; align-items: center; }
+    .story-card .meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--fg-muted); flex-shrink: 0; }
+    .arrow-link {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; color: var(--fg); flex-shrink: 0;
+      transition: background .2s, color .2s, border-color .2s, transform .25s;
+    }
+    .story-card:hover .arrow-link { background: var(--red); color: #fff; border-color: var(--red); transform: rotate(-45deg); }
+
+    /* Load More */
+    .load-more-wrap { text-align: center; margin-top: 44px; }
+    .btn-load {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1.5px solid var(--border-strong); padding: 13px 32px; color: var(--fg);
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 2px;
+      text-transform: uppercase; cursor: pointer; background: transparent;
+      transition: background .2s, color .2s, border-color .35s;
+    }
+    .btn-load:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+    /* ── Sidebar ── */
+    .sidebar-col { padding-left: 40px; }
+    .sidebar-section { margin-bottom: 40px; }
+    .sidebar-section h3 {
+      font-weight: 900; font-size: 14px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--fg); padding-bottom: 10px; border-bottom: 2px solid var(--border-strong);
+      margin-bottom: 20px; transition: border-color .35s, color .35s;
+    }
+
+    /* Latest list */
+    .latest-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; cursor: pointer; }
+    .latest-item .thumb { width: 72px; height: 56px; flex-shrink: 0; overflow: hidden; }
+    .latest-item .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+    .latest-item:hover .thumb img { transform: scale(1.08); }
+    .latest-item .info h4 { font-weight: 700; font-size: 12px; color: var(--fg); line-height: 1.35; margin-bottom: 4px; transition: color .2s; }
+    .latest-item:hover .info h4 { color: var(--red); }
+    .latest-item .info .date { font-size: 11px; color: var(--fg-muted); font-weight: 600; }
+
+    /* Promo Card */
+    .promo-card {
+      background: var(--promo-bg); padding: 24px 22px;
+      position: relative; overflow: hidden;
+      transition: background .35s;
+    }
+    .promo-card .latest-lbl {
+      font-weight: 700; font-size: 10px; letter-spacing: 3px;
+      color: var(--red); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .promo-card h2 { font-weight: 900; font-size: 22px; line-height: 1; color: #fff; text-transform: uppercase; margin-bottom: 4px; }
+    .promo-card .issue-num { font-weight: 700; font-size: 13px; color: rgba(255,255,255,.55); margin-bottom: 12px; text-transform: uppercase; }
+    .promo-card p { font-size: 12px; color: rgba(255,255,255,.55); line-height: 1.6; margin-bottom: 18px; }
+    .promo-cover { position: absolute; right: -8px; top: 50%; transform: translateY(-50%); width: 100px; }
+    .promo-cover img { box-shadow: -8px 0 30px rgba(0,0,0,.5); }
+    .btn-promo {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; color: #0a0a0a;
+      font-weight: 700; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      padding: 10px 16px; border: none; cursor: pointer; transition: background .2s, color .2s;
+    }
+    .btn-promo:hover { background: var(--red); color: #fff; }
+
+    /* ══════════════════════════════════════
+       NEWSLETTER STRIP
+    ══════════════════════════════════════ */
+    .newsletter-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 40px;
+      padding: 44px 60px;
+      background: var(--nl-bg); border-top: 1px solid var(--border);
+      transition: background .35s, border-color .35s;
+    }
+    .newsletter-strip .nl-text h2 {
+      font-weight: 900; font-size: clamp(20px, 2.8vw, 30px);
+      color: var(--fg); text-transform: uppercase; line-height: 1; margin-bottom: 6px;
+    }
+    .newsletter-strip .nl-text p { font-size: 13px; color: var(--fg-muted); }
+    .newsletter-strip .nl-form { display: flex; flex: 1; max-width: 540px; }
+    .newsletter-strip .nl-form input {
+      flex: 1; border: 1px solid var(--border); border-right: none;
+      background: var(--bg); color: var(--fg);
+      font-family: 'Poppins', sans-serif; font-size: 13px; padding: 13px 18px; outline: none;
+      transition: border-color .2s, background .35s, color .35s;
+    }
+    .newsletter-strip .nl-form input:focus { border-color: var(--red); }
+    .newsletter-strip .nl-form button {
+      background: var(--bg-dark); color: #fff;
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 2px;
+      border: none; padding: 13px 22px; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; transition: background .2s;
+    }
+    [data-theme="dark"] .newsletter-strip .nl-form button { background: #f0f0f0; color: #0a0a0a; }
+    .newsletter-strip .nl-form button:hover { background: var(--red); color: #fff; }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer { padding: 60px 60px 30px; border-top: 2px solid var(--border-strong); background: var(--bg); transition: background .35s, border-color .35s; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-brand .logo { font-weight: 900; font-size: 34px; color: var(--fg); }
+    .footer-brand .logo span { color: var(--red); }
+    .footer-brand small { display: block; font-weight: 700; font-size: 10px; letter-spacing: 5px; margin-bottom: 14px; color: var(--fg); }
+    .footer-brand p { font-size: 13px; color: var(--fg-muted); line-height: 1.7; }
+    .footer-col h4 { font-weight: 700; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; color: var(--fg); }
+    .footer-col a { display: block; font-size: 13px; color: var(--fg-muted); margin-bottom: 8px; transition: color .2s; }
+    .footer-col a:hover { color: var(--red); }
+    .footer-socials { display: flex; gap: 16px; margin-top: 16px; }
+    .footer-socials a { font-size: 16px; color: var(--fg); transition: color .2s; }
+    .footer-socials a:hover { color: var(--red); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 20px; border-top: 1px solid var(--border);
+      font-weight: 700; font-size: 12px; color: var(--fg-muted); transition: border-color .35s;
+    }
+    .footer-bottom .highlight { color: var(--red); }
+
+    /* ══════════════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-label   { animation: fadeUp .6s ease both; }
+    .hero-banner h1 { animation: fadeUp .65s .08s ease both; }
+    .hero-banner p { animation: fadeUp .65s .2s ease both; }
+
+    .story-card-wrap.hidden { display: none !important; }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+    @media (max-width: 1200px) {
+      .articles-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 992px) {
+      .topbar, nav.main-nav, .newsletter-strip, footer { padding-left: 20px; padding-right: 20px; }
+      nav.main-nav { gap: 14px; flex-wrap: wrap; }
+      .hero-banner { grid-template-columns: 1fr; }
+      .hero-left { padding: 40px 24px; }
+      .hero-right { height: 360px; }
+      .hero-watermark { display: none; }
+      .filter-bar { padding: 0 20px; }
+      .main-layout { grid-template-columns: 1fr; padding: 32px 20px; }
+      .articles-col { padding-right: 0; border-right: none; }
+      .sidebar-col { padding-left: 0; margin-top: 48px; border-top: 1px solid var(--border); padding-top: 40px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .newsletter-strip { flex-direction: column; align-items: flex-start; }
+      .newsletter-strip .nl-form { max-width: 100%; width: 100%; }
+    }
+    @media (max-width: 576px) {
+      .topbar .logo { font-size: 26px; }
+      .articles-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .theme-toggle { bottom: 20px; right: 20px; }
+      footer { padding: 40px 20px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ THEME TOGGLE ═══ -->
+<button class="theme-toggle" id="themeToggle" title="Toggle dark / light mode">
+  <i class="fas fa-moon" id="themeIcon"></i>
+</button>
+
+<!-- ═══ TOP BAR ═══ -->
+<header class="topbar">
+  <div class="socials">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-x-twitter"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="far fa-envelope"></i></a>
+  </div>
+  <div class="logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+  <div class="right">
+    <span><i class="fas fa-location-dot" style="color:var(--red)"></i> DAR ES SALAAM, TANZANIA</span>
+    <a href="#"><i class="fas fa-search"></i></a>
+  </div>
+</header>
+
+<!-- ═══ NAV ═══ -->
+<nav class="main-nav">
+  <a href="4teen-magazine.html">HOME</a>
+  <a href="4teen-stories.html" class="active">STORIES</a>
+  <a href="4teen-music.html">MUSIC</a>
+  <a href="4teen-culture.html">CULTURE</a>
+  <a href="4teen-art.html">ART</a>
+  <a href="4teen-photography.html">PHOTOGRAPHY</a>
+  <a href="4teen-quickinterview.html">QUICK INTERVIEWS</a>
+  <a href="4teen-issues.html">ISSUES</a>
+  <a href="4teen-about.html">ABOUT</a>
+  <a href="4teen-shop.html">SHOP</a>
+</nav>
+
+<!-- ═══ HERO BANNER ═══ -->
+<section class="hero-banner">
+  <div class="hero-watermark" aria-hidden="true">
+    <span>FASH</span><span>ION</span>
+  </div>
+  <div class="hero-left">
+    <div class="hero-label">FASHION</div>
+    <h1>STYLE.<br>STATEMENT.<br>SELF.</h1>
+    <p>Exploring fashion, streetwear, trends and the creatives redefining style on their own terms.</p>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900&q=85" alt="Fashion Hero"/>
+  </div>
+</section>
+
+<!-- ═══ FILTER BAR ═══ -->
+<div class="filter-bar">
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-cat="all">ALL FASHION</button>
+    <button class="filter-tab" data-cat="streetwear">STREETWEAR</button>
+    <button class="filter-tab" data-cat="casual-wear">CASUAL WEAR</button>
+    <button class="filter-tab" data-cat="designers">DESIGNERS</button>
+    <button class="filter-tab" data-cat="trends">TRENDS</button>
+    <button class="filter-tab" data-cat="beauty">BEAUTY</button>
+    <button class="filter-tab" data-cat="fashion-culture">FASHION CULTURE</button>
+  </div>
+  <div class="sort-right">
+    <span class="sort-label">SORT BY:</span>
+    <select class="sort-select" id="sortSelect">
+      <option value="latest">LATEST</option>
+      <option value="oldest">OLDEST</option>
+    </select>
+  </div>
+</div>
+
+<!-- ═══ MAIN LAYOUT ═══ -->
+<div class="main-layout">
+
+  <!-- Articles Grid -->
+  <div class="articles-col">
+    <div class="articles-grid" id="articlesGrid">
+
+      <!-- Card 1 – Streetwear -->
+      <div class="story-card-wrap" data-cat="streetwear" data-index="1">
+        <div class="story-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600&q=80" alt="Streetwear"/>
+          </div>
+          <div class="cat">STREETWEAR</div>
+          <h3>Streetwear in Tanzania Is Taking Over</h3>
+          <p class="excerpt">From the streets of Dar to the global stage, Tanzanian streetwear is making noise.</p>
+          <div class="meta">
+            <div class="date-read"><span>MAY 14, 2024</span><span class="dot"></span><span>6 MIN READ</span></div>
+            <div class="arrow-link"><i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 – Casual Wear -->
+      <div class="story-card-wrap" data-cat="casual-wear" data-index="2">
+        <div class="story-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&q=80" alt="Casual Wear"/>
+          </div>
+          <div class="cat">CASUAL WEAR</div>
+          <h3>Casual Wear, Elevated</h3>
+          <p class="excerpt">Comfort meets style. Here's how casual wear is getting a fresh upgrade.</p>
+          <div class="meta">
+            <div class="date-read"><span>MAY 10, 2024</span><span class="dot"></span><span>5 MIN READ</span></div>
+            <div class="arrow-link"><i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 – Designers -->
+      <div class="story-card-wrap" data-cat="designers" data-index="3">
+        <div class="story-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=600&q=80" alt="Designers"/>
+          </div>
+          <div class="cat">DESIGNERS</div>
+          <h3>Meet the Designers Building the Future</h3>
+          <p class="excerpt">A new generation of African designers creating beyond boundaries.</p>
+          <div class="meta">
+            <div class="date-read"><span>MAY 6, 2024</span><span class="dot"></span><span>7 MIN READ</span></div>
+            <div class="arrow-link"><i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 – Trends -->
+      <div class="story-card-wrap" data-cat="trends" data-index="4">
+        <div class="story-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Trends"/>
+          </div>
+          <div class="cat">TRENDS</div>
+          <h3>5 Trends Defining This Season</h3>
+          <p class="excerpt">The styles, colors and silhouettes everyone will be wearing right now.</p>
+          <div class="meta">
+            <div class="date-read"><span>APR 30, 2024</span><span class="dot"></span><span>6 MIN READ</span></div>
+            <div class="arrow-link"><i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 – Beauty -->
+      <div class="story-card-wrap" data-cat="beauty" data-index="5">
+        <div class="story-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Beauty"/>
+          </div>
+          <div class="cat">BEAUTY</div>
+          <h3>Skincare Staples for Every Skin Type</h3>
+          <p class="excerpt">A beginner-friendly guide to building a routine that works for you.</p>
+          <div class="meta">
+            <div class="date-read"><span>APR 25, 2024</span><span class="dot"></span><span>5 MIN READ</span></div>
+            <div class="arrow-link"><i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 – Fashion Culture -->
+      <div class="story-card-wrap" data-cat="fashion-culture" data-index="6">
+        <div class="story-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80" alt="Fashion Culture"/>
+          </div>
+          <div class="cat">FASHION CULTURE</div>
+          <h3>The Culture Behind What We Wear</h3>
+          <p class="excerpt">Fashion is more than clothes. It's identity, history and power.</p>
+          <div class="meta">
+            <div class="date-read"><span>APR 20, 2024</span><span class="dot"></span><span>4 MIN READ</span></div>
+            <div class="arrow-link"><i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden cards (Load More) -->
+      <div class="story-card-wrap hidden" data-cat="trends" data-index="7">
+        <div class="story-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&q=80" alt="Accessories"/>
+          </div>
+          <div class="cat">TRENDS</div>
+          <h3>How Accessories Elevate Any Look</h3>
+          <p class="excerpt">The right accessory can transform an outfit from good to iconic.</p>
+          <div class="meta">
+            <div class="date-read"><span>MAY 8, 2024</span><span class="dot"></span><span>4 MIN READ</span></div>
+            <div class="arrow-link"><i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-card-wrap hidden" data-cat="fashion-culture" data-index="8">
+        <div class="story-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80" alt="Vintage"/>
+          </div>
+          <div class="cat">FASHION CULTURE</div>
+          <h3>Vintage Pieces, Modern Vibes</h3>
+          <p class="excerpt">How thrifting and vintage fashion became the ultimate style statement.</p>
+          <div class="meta">
+            <div class="date-read"><span>MAY 3, 2024</span><span class="dot"></span><span>5 MIN READ</span></div>
+            <div class="arrow-link"><i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-card-wrap hidden" data-cat="designers" data-index="9">
+        <div class="story-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Sustainable"/>
+          </div>
+          <div class="cat">DESIGNERS</div>
+          <h3>Sustainable Fashion: The Future Is Now</h3>
+          <p class="excerpt">African designers leading the charge on eco-conscious fashion.</p>
+          <div class="meta">
+            <div class="date-read"><span>APR 26, 2024</span><span class="dot"></span><span>6 MIN READ</span></div>
+            <div class="arrow-link"><i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /articles-grid -->
+
+    <div class="load-more-wrap">
+      <button class="btn-load" id="loadMoreBtn">LOAD MORE <i class="fas fa-chevron-down"></i></button>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar-col">
+
+    <div class="sidebar-section">
+      <h3>Latest Fashion</h3>
+
+      <div class="latest-item">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=200&q=80" alt="Accessories"/></div>
+        <div class="info">
+          <h4>How Accessories Elevate Any Look</h4>
+          <div class="date">MAY 8, 2024</div>
+        </div>
+      </div>
+
+      <div class="latest-item">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=200&q=80" alt="Vintage"/></div>
+        <div class="info">
+          <h4>Vintage Pieces, Modern Vibes</h4>
+          <div class="date">MAY 3, 2024</div>
+        </div>
+      </div>
+
+      <div class="latest-item">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&q=80" alt="Sustainable"/></div>
+        <div class="info">
+          <h4>Sustainable Fashion: The Future Is Now</h4>
+          <div class="date">APR 26, 2024</div>
+        </div>
+      </div>
+
+      <div class="latest-item">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=200&q=80" alt="Young Creatives"/></div>
+        <div class="info">
+          <h4>Breaking Into Fashion: Tips for Young Creatives</h4>
+          <div class="date">APR 22, 2024</div>
+        </div>
+      </div>
+
+      <div class="latest-item">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&q=80" alt="Monochrome"/></div>
+        <div class="info">
+          <h4>Monochrome Fits That Hit</h4>
+          <div class="date">APR 18, 2024</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Promo -->
+    <div class="sidebar-section">
+      <div class="promo-card">
+        <div class="latest-lbl">LATEST ISSUE</div>
+        <h2>THE IDENTITY</h2>
+        <div class="issue-num">ISSUE 01</div>
+        <p>Explore stories, interviews and visuals shaping a new generation.</p>
+        <a href="4teen-issues.html" class="btn-promo">READ NOW <i class="fas fa-arrow-right"></i></a>
+        <div class="promo-cover">
+          <img src="https://images.unsplash.com/photo-1584999734482-0361aecad844?w=200&q=80" alt="Issue 01"/>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- ═══ NEWSLETTER ═══ -->
+<div class="newsletter-strip">
+  <div class="nl-text">
+    <h2>STAY IN THE KNOW.</h2>
+    <p>Get the best of 4TEEN Magazine delivered to your inbox.</p>
+  </div>
+  <div class="nl-form">
+    <input type="email" id="nlEmail" placeholder="Enter your email"/>
+    <button id="nlBtn">SUBSCRIBE <i class="fas fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+      <p>A platform for African youth culture, creativity, and bold expression.<br>Based in Tanzania.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="4teen-stories.html">Stories</a><a href="#">Music</a>
+      <a href="4teen-culture.html">Culture</a>
+      <a href="#">Art</a><a href="#">Photography</a><a href="#">Quick Interviews</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="4teen-about.html">About Us</a><a href="#">Our Team</a>
+      <a href="#">Submissions</a><a href="4teen-advertise.html">Advertise</a><a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">FAQs</a><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="far fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 4TEEN Magazine. All Rights Reserved.</span>
+    <span>Made in <span class="highlight">Tanzania</span>. For the World.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  /* ── Theme Toggle ── */
+  const html = document.documentElement;
+  const toggleBtn = document.getElementById('themeToggle');
+  const icon = document.getElementById('themeIcon');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    icon.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    localStorage.setItem('4teen-theme', t);
+  }
+  applyTheme(localStorage.getItem('4teen-theme') || 'light');
+  toggleBtn.addEventListener('click', () => applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+  /* ── Category Filter ── */
+  const tabs  = document.querySelectorAll('.filter-tab');
+  const cards = document.querySelectorAll('.story-card-wrap');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      cards.forEach(c => {
+        if (c.classList.contains('hidden')) return;
+        c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  });
+
+  /* ── Sort ── */
+  document.getElementById('sortSelect').addEventListener('change', function () {
+    const grid = document.getElementById('articlesGrid');
+    const visible = [...grid.querySelectorAll('.story-card-wrap:not(.hidden)')];
+    visible.sort((a, b) => {
+      const ai = parseInt(a.dataset.index), bi = parseInt(b.dataset.index);
+      return this.value === 'latest' ? ai - bi : bi - ai;
+    });
+    visible.forEach(c => grid.appendChild(c));
+  });
+
+  /* ── Load More ── */
+  document.getElementById('loadMoreBtn').addEventListener('click', function () {
+    const hidden = document.querySelectorAll('.story-card-wrap.hidden');
+    hidden.forEach((card, i) => {
+      if (i < 3) {
+        card.classList.remove('hidden');
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        requestAnimationFrame(() => {
+          card.style.transition = 'opacity .5s ease, transform .5s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        });
+      }
+    });
+    if (!document.querySelector('.story-card-wrap.hidden')) this.style.display = 'none';
+  });
+
+  /* ── Newsletter ── */
+  document.getElementById('nlBtn').addEventListener('click', () => {
+    const input = document.getElementById('nlEmail');
+    if (input.value.includes('@')) {
+      input.value = '';
+      input.placeholder = "✓ You're subscribed!";
+      setTimeout(() => { input.placeholder = 'Enter your email'; }, 3000);
+    } else {
+      input.style.borderColor = 'var(--red)';
+      setTimeout(() => { input.style.borderColor = ''; }, 1500);
+    }
+  });
+
+  /* ── Scroll Reveal ── */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.story-card-wrap:not(.hidden), .latest-item, .promo-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>

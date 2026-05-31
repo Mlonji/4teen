@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>4TEEN Magazine – Culture. Creativity. Youth.</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root,[data-theme="light"]{
+      --red:#E8130A; --bg:#ffffff; --bg-alt:#f5f5f5; --bg-dark:#0a0a0a;
+      --fg:#0a0a0a; --fg-muted:#666666; --border:#e0e0e0; --border-strong:#0a0a0a;
+      --card-bg:#ffffff; --hero-watermark:rgba(232,19,10,0.06);
+      --input-bg:#ffffff; --btn-bg:#0a0a0a; --btn-fg:#ffffff;
+    }
+    [data-theme="dark"]{
+      --red:#FF2D23; --bg:#0a0a0a; --bg-alt:#141414; --bg-dark:#000000;
+      --fg:#f0f0f0; --fg-muted:#999999; --border:#2a2a2a; --border-strong:#f0f0f0;
+      --card-bg:#141414; --hero-watermark:rgba(255,45,35,0.06);
+      --input-bg:#1e1e1e; --btn-bg:#f0f0f0; --btn-fg:#0a0a0a;
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;transition:background .35s,color .35s;}
+    a{text-decoration:none;color:inherit;}
+    img{display:block;width:100%;}
+
+    /* THEME TOGGLE */
+    .theme-toggle{position:fixed;bottom:30px;right:30px;z-index:9999;width:52px;height:52px;border-radius:50%;background:var(--bg-dark);color:#fff;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.3);transition:background .3s,color .3s,transform .2s;}
+    [data-theme="dark"] .theme-toggle{background:#f0f0f0;color:#0a0a0a;}
+    .theme-toggle:hover{transform:scale(1.1);}
+
+    /* TOP BAR */
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 40px;background:var(--bg);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s;}
+    .topbar .socials a{margin-right:14px;font-size:15px;color:var(--fg);transition:color .2s;}
+    .topbar .socials a:hover{color:var(--red);}
+    .topbar .logo{font-weight:900;font-size:38px;letter-spacing:2px;text-align:center;line-height:1;color:var(--fg);}
+    .topbar .logo span{color:var(--red);}
+    .topbar .logo small{display:block;font-weight:700;font-size:11px;letter-spacing:6px;color:var(--fg);}
+    .topbar .right{display:flex;align-items:center;gap:16px;font-weight:600;font-size:13px;color:var(--fg);}
+
+    /* NAV */
+    nav.main-nav{display:flex;align-items:center;justify-content:center;gap:40px;padding:14px 40px;background:var(--bg);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s;}
+    nav.main-nav a{font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--fg);position:relative;padding-bottom:4px;transition:color .2s;}
+    nav.main-nav a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--red);transition:width .3s;}
+    nav.main-nav a:hover::after,nav.main-nav a.active::after{width:100%;}
+    nav.main-nav a.active{color:var(--red);}
+
+    /* ═══ HERO ═══ */
+    .hero{position:relative;overflow:hidden;height:88vh;min-height:560px;display:flex;align-items:center;background:var(--bg-alt);transition:background .35s;}
+    .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=1400&q=80') center/cover no-repeat;filter:brightness(.55);transition:filter .35s;}
+    [data-theme="dark"] .hero-bg{filter:brightness(.4);}
+    .hero-watermark{position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-weight:900;font-size:clamp(140px,20vw,280px);color:rgba(255,255,255,.07);line-height:1;user-select:none;pointer-events:none;}
+    .hero-sidebar{position:absolute;left:20px;top:50%;transform:translateY(-50%) rotate(-90deg);font-weight:700;font-size:11px;letter-spacing:5px;color:rgba(255,255,255,.6);text-transform:uppercase;}
+    .hero-content{position:relative;z-index:2;padding:0 60px;max-width:620px;}
+    .hero-content h1{font-weight:900;font-size:clamp(52px,8vw,100px);line-height:.95;color:#fff;margin-bottom:20px;}
+    .hero-content h1 span{color:var(--red);}
+    .hero-content p{font-size:16px;color:rgba(255,255,255,.8);margin-bottom:32px;max-width:320px;line-height:1.6;}
+    .btn-hero{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#0a0a0a;font-weight:700;font-size:13px;letter-spacing:2px;padding:14px 28px;text-transform:uppercase;transition:background .25s,color .25s;}
+    .btn-hero:hover{background:var(--red);color:#fff;}
+    .hero-issue{position:absolute;right:60px;bottom:80px;z-index:2;text-align:right;}
+    .hero-issue .label{font-weight:700;font-size:13px;color:var(--red);letter-spacing:2px;text-transform:uppercase;}
+    .hero-issue .title{font-weight:900;font-size:22px;color:#fff;letter-spacing:2px;}
+    .hero-issue .read-now{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:2px;color:#fff;margin-top:6px;transition:color .2s;}
+    .hero-issue .read-now:hover{color:var(--red);}
+    .hero-counter{position:absolute;left:60px;bottom:40px;z-index:2;display:flex;align-items:center;gap:14px;font-weight:700;font-size:13px;color:rgba(255,255,255,.7);}
+    .hero-counter .line{width:60px;height:1px;background:rgba(255,255,255,.4);}
+    .hero-counter .current{color:#fff;}
+    .hero-dots{position:absolute;right:30px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:8px;}
+    .hero-dots span{display:block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:background .2s;}
+    .hero-dots span.active{background:var(--red);}
+
+    /* ═══ SECTION HEADER ═══ */
+    .section-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px;padding-bottom:10px;border-bottom:2px solid var(--border-strong);transition:border-color .35s;}
+    .section-header h2{font-weight:900;font-size:28px;letter-spacing:2px;color:var(--fg);}
+    .view-all{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:2px;color:var(--red);text-transform:uppercase;transition:gap .2s;}
+    .view-all:hover{gap:14px;}
+
+    /* ═══ FEATURED STORIES ═══ */
+    .featured{padding:60px 60px 50px;background:var(--bg);transition:background .35s;}
+    .story-card{cursor:pointer;}
+    .story-card .img-wrap{overflow:hidden;aspect-ratio:3/4;}
+    .story-card .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+    .story-card:hover .img-wrap img{transform:scale(1.03);}
+    .story-card .cat{font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:12px;color:var(--red);}
+    .story-card h3{font-weight:700;font-size:18px;line-height:1.2;margin:6px 0 10px;color:var(--fg);}
+    .story-card:hover h3{color:var(--red);}
+    .read-more{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:12px;letter-spacing:2px;color:var(--fg);text-transform:uppercase;transition:gap .2s,color .2s;}
+    .read-more:hover{gap:14px;color:var(--red);}
+
+    /* ═══ QUICK INTERVIEWS ═══ */
+    .interviews{padding:50px 60px;background:var(--bg-alt);transition:background .35s;}
+    .interview-card{position:relative;cursor:pointer;}
+    .interview-card .img-wrap{overflow:hidden;position:relative;}
+    .interview-card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:brightness(.85);transition:transform .4s,filter .3s;}
+    .interview-card:hover img{transform:scale(1.05);filter:brightness(.7);}
+    .interview-card .play-btn{position:absolute;bottom:10px;left:10px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;transition:background .2s;}
+    .interview-card:hover .play-btn{background:var(--red);}
+    .interview-card .duration{position:absolute;bottom:10px;right:10px;z-index:2;font-weight:700;font-size:11px;background:rgba(0,0,0,.7);color:#fff;padding:2px 6px;}
+    .interview-card .name{font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-top:10px;}
+    .interview-card .subtitle{font-size:13px;color:var(--fg-muted);line-height:1.4;}
+
+    /* ═══ BOTTOM BANDS ═══ */
+    .bottom-bands{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--border);transition:border-color .35s;}
+    .band{padding:48px 40px;border-right:1px solid var(--border);background:var(--bg);transition:background .35s,border-color .35s;}
+    .band:last-child{border-right:none;}
+    .band.newsletter h2{font-weight:900;font-size:42px;line-height:.95;margin-bottom:12px;color:var(--fg);}
+    .band.newsletter p{font-size:14px;color:var(--fg-muted);margin-bottom:24px;}
+    .newsletter-form{display:flex;}
+    .newsletter-form input{flex:1;border:1px solid var(--border-strong);border-right:none;padding:10px 14px;font-family:'Poppins',sans-serif;font-size:13px;outline:none;background:var(--input-bg);color:var(--fg);transition:background .35s,border-color .35s,color .35s;}
+    .newsletter-form button{background:var(--btn-bg);color:var(--btn-fg);font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;border:none;padding:10px 18px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .2s,color .2s;}
+    .newsletter-form button:hover{background:var(--red);color:#fff;}
+    .band.issue .label,.band.shop .label{font-weight:700;font-size:12px;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:6px;}
+    .band.issue h2,.band.shop h2{font-weight:900;font-size:36px;margin-bottom:10px;color:var(--fg);}
+    .band.issue .flex-row{display:flex;gap:20px;align-items:flex-start;}
+    .band.issue .cover{width:130px;flex-shrink:0;border:2px solid var(--border);object-fit:cover;}
+    .band.issue p,.band.shop p{font-size:13px;color:var(--fg-muted);line-height:1.6;margin-bottom:16px;}
+    .band.shop .merch-row{display:flex;gap:16px;margin-bottom:16px;}
+    .band.shop .merch-item{flex:1;}
+    .band.shop .merch-item img{width:100%;object-fit:cover;aspect-ratio:1/1;}
+    .btn-outline{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--border-strong);padding:10px 18px;color:var(--fg);font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:background .2s,color .2s,border-color .35s;}
+    .btn-outline:hover{background:var(--red);color:#fff;border-color:var(--red);}
+
+    /* ═══ FOOTER ═══ */
+    footer{padding:60px 60px 30px;border-top:2px solid var(--border-strong);background:var(--bg);transition:background .35s,border-color .35s;}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+    .footer-brand .logo{font-weight:900;font-size:34px;color:var(--fg);}
+    .footer-brand .logo span{color:var(--red);}
+    .footer-brand small{display:block;font-weight:700;font-size:10px;letter-spacing:5px;margin-bottom:14px;color:var(--fg);}
+    .footer-brand p{font-size:13px;color:var(--fg-muted);line-height:1.7;}
+    .footer-col h4{font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;color:var(--fg);}
+    .footer-col a{display:block;font-size:13px;color:var(--fg-muted);margin-bottom:8px;transition:color .2s;}
+    .footer-col a:hover{color:var(--red);}
+    .footer-socials{display:flex;gap:16px;margin-top:16px;}
+    .footer-socials a{font-size:16px;color:var(--fg);transition:color .2s;}
+    .footer-socials a:hover{color:var(--red);}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid var(--border);font-weight:700;font-size:12px;color:var(--fg-muted);transition:border-color .35s;}
+    .footer-bottom .highlight{color:var(--red);}
+
+    /* ANIMATIONS */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+    .hero-content h1{animation:fadeUp .8s ease both;}
+    .hero-content p{animation:fadeUp .8s .15s ease both;}
+    .hero-content .btn-hero{animation:fadeUp .8s .3s ease both;}
+
+    /* RESPONSIVE */
+    @media(max-width:992px){
+      .topbar,nav.main-nav,footer{padding-left:20px;padding-right:20px;}
+      nav.main-nav{gap:20px;flex-wrap:wrap;padding:10px 20px;}
+      .hero-content{padding:0 30px;}
+      .featured,.interviews{padding:40px 20px;}
+      .bottom-bands{grid-template-columns:1fr;}
+      .band{border-right:none;border-bottom:1px solid var(--border);}
+      .footer-top{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:576px){
+      .topbar .logo{font-size:26px;}
+      nav.main-nav{gap:14px;}
+      .hero{height:70vh;}
+      .hero-issue{display:none;}
+      .footer-top{grid-template-columns:1fr;}
+      .theme-toggle{bottom:20px;right:20px;}
+      footer{padding:40px 20px 20px;}
+    }
+  </style>
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle" title="Toggle dark / light mode">
+  <i class="fas fa-moon" id="themeIcon"></i>
+</button>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="socials">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-x-twitter"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="far fa-envelope"></i></a>
+  </div>
+  <div class="logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+  <div class="right">
+    <span><i class="fas fa-location-dot" style="color:var(--red)"></i> DAR ES SALAAM, TANZANIA</span>
+    <a href="#"><i class="fas fa-search"></i></a>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="main-nav">
+  <a href="4teen-magazine.html" class="active">HOME</a>
+  <a href="4teen-stories.html">STORIES</a>
+  <a href="4teen-music.html">MUSIC</a>
+  <a href="4teen-culture.html">CULTURE</a>
+  <a href="4teen-art.html">ART</a>
+  <a href="4teen-photography.html">PHOTOGRAPHY</a>
+  <a href="4teen-quickinterview.html">QUICK INTERVIEWS</a>
+  <a href="4teen-issues.html">ISSUES</a>
+  <a href="4teen-about.html">ABOUT</a>
+  <a href="4teen-shop.html">SHOP</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="heroSection">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-watermark">4TEEN</div>
+  <div class="hero-sidebar">BE BOLD. BE YOU.</div>
+  <div class="hero-content">
+    <h1>CULTURE.<br>CREATIVITY.<br>YOUTH.<br><span>4TEEN.</span></h1>
+    <p>A Tanzania based magazine amplifying African creativity and inspiring the world.</p>
+    <a href="4teen-issues.html" class="btn-hero">EXPLORE LATEST ISSUE <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="hero-issue">
+    <div class="label">ISSUE 01</div>
+    <div class="title">THE IDENTITY</div>
+    <a href="4teen-issues.html" class="read-now">READ NOW <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="hero-counter">
+    <span class="current" id="heroNum">01</span>
+    <span class="line"></span>
+    <span>/ 04</span>
+  </div>
+  <div class="hero-dots">
+    <span class="active" data-slide="0"></span>
+    <span data-slide="1"></span>
+    <span data-slide="2"></span>
+    <span data-slide="3"></span>
+  </div>
+</section>
+
+<!-- FEATURED STORIES -->
+<section class="featured">
+  <div class="section-header">
+    <h2>FEATURED STORIES</h2>
+    <a href="4teen-stories.html" class="view-all">VIEW ALL STORIES <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg col-md-4 col-6">
+      <div class="story-card">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500&q=80" alt="Fashion"/></div>
+        <div class="cat">Fashion</div>
+        <h3>Streetwear in Tanzania Is Taking Over</h3>
+        <a href="4teen-fashion.html" class="read-more">READ MORE <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="col-lg col-md-4 col-6">
+      <div class="story-card">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500&q=80" alt="Music"/></div>
+        <div class="cat">Music</div>
+        <h3>Inside the Mind of Tanzania's New Sound</h3>
+        <a href="4teen-music.html" class="read-more">READ MORE <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="col-lg col-md-4 col-6">
+      <div class="story-card">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&q=80" alt="Culture"/></div>
+        <div class="cat">Culture</div>
+        <h3>Tradition. Evolution. Expression.</h3>
+        <a href="4teen-culture.html" class="read-more">READ MORE <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="col-lg col-md-6 col-6">
+      <div class="story-card">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=500&q=80" alt="Art"/></div>
+        <div class="cat">Art</div>
+        <h3>The New Wave of African Art</h3>
+        <a href="4teen-stories.html" class="read-more">READ MORE <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="col-lg col-md-6 col-6">
+      <div class="story-card">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1502982720700-bfff97f2ecac?w=500&q=80" alt="Photography"/></div>
+        <div class="cat">Photography</div>
+        <h3>Capturing Real Life Through the Lens</h3>
+        <a href="4teen-photography.html" class="read-more">READ MORE <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK INTERVIEWS -->
+<section class="interviews">
+  <div class="section-header">
+    <h2>QUICK INTERVIEWS</h2>
+    <a href="4teen-quickinterview.html" class="view-all">VIEW ALL INTERVIEWS <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-2 col-md-4 col-6">
+      <div class="interview-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1584999734482-0361aecad844?w=400&q=80" alt="Juma Jux"/>
+          <div class="play-btn"><i class="fas fa-play"></i></div>
+          <div class="duration">02:35</div>
+        </div>
+        <div class="name">JUMA JUX</div>
+        <div class="subtitle">On Music, Growth &amp; Staying Real</div>
+      </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-6">
+      <div class="interview-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&q=80" alt="Zuchu"/>
+          <div class="play-btn"><i class="fas fa-play"></i></div>
+          <div class="duration">01:47</div>
+        </div>
+        <div class="name">ZUCHU</div>
+        <div class="subtitle">On Her Journey, Fans &amp; the Future</div>
+      </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-6">
+      <div class="interview-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Mbosso"/>
+          <div class="play-btn"><i class="fas fa-play"></i></div>
+          <div class="duration">02:10</div>
+        </div>
+        <div class="name">MBOSSO</div>
+        <div class="subtitle">On Hustle, Purpose &amp; New Projects</div>
+      </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-6">
+      <div class="interview-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="Ruth Kadiri"/>
+          <div class="play-btn"><i class="fas fa-play"></i></div>
+          <div class="duration">01:36</div>
+        </div>
+        <div class="name">RUTH KADIRI</div>
+        <div class="subtitle">On Creativity &amp; Inspiration</div>
+      </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-6">
+      <div class="interview-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?w=400&q=80" alt="Chino Kidd"/>
+          <div class="play-btn"><i class="fas fa-play"></i></div>
+          <div class="duration">01:39</div>
+        </div>
+        <div class="name">CHINO KIDD</div>
+        <div class="subtitle">On Art, Identity &amp; Expression</div>
+      </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-6">
+      <div class="interview-card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=400&q=80" alt="Mellow & Sleazy"/>
+          <div class="play-btn"><i class="fas fa-play"></i></div>
+          <div class="duration">01:59</div>
+        </div>
+        <div class="name">MELLOW &amp; SLEAZY</div>
+        <div class="subtitle">On The Culture &amp; The Sound</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM BANDS -->
+<div class="bottom-bands">
+  <!-- Newsletter -->
+  <div class="band newsletter">
+    <h2>STAY<br>INSPIRED.</h2>
+    <p>Get the best of 4TEEN Magazine delivered to your inbox.</p>
+    <div class="newsletter-form">
+      <input type="email" id="nlEmail" placeholder="Enter your email"/>
+      <button id="nlBtn">SUBSCRIBE <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+  <!-- Latest Issue -->
+  <div class="band issue">
+    <div class="label">LATEST ISSUE</div>
+    <h2>THE IDENTITY</h2>
+    <div class="flex-row">
+      <img class="cover" src="https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?w=260&q=80" alt="Issue cover"/>
+      <div>
+        <p>Discover the stories, people and creativity shaping a new generation.</p>
+        <a href="4teen-issues.html" class="btn-outline">READ NOW <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+  <!-- Shop -->
+  <div class="band shop">
+    <div class="label">SHOP 4TEEN</div>
+    <h2>OFFICIAL MERCH</h2>
+    <p>Wear the culture. Represent creativity.</p>
+    <div class="merch-row">
+      <div class="merch-item"><img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=300&q=80" alt="Hoodie"/></div>
+      <div class="merch-item"><img src="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=300&q=80" alt="Tote"/></div>
+    </div>
+    <a href="4teen-shop.html" class="btn-outline">SHOP NOW <i class="fas fa-arrow-right"></i></a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+      <p>A platform for African youth culture, creativity, and bold expression.<br>Based in Tanzania.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="4teen-stories.html">Stories</a>
+      <a href="4teen-music.html">Music</a>
+      <a href="4teen-culture.html">Culture</a>
+      <a href="#">Art</a>
+      <a href="4teen-photography.html">Photography</a>
+      <a href="4teen-quickinterview.html">Quick Interviews</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="4teen-about.html">About Us</a>
+      <a href="#">Our Team</a>
+      <a href="4teen-submissions.html">Submissions</a>
+      <a href="4teen-advertise.html">Advertise</a>
+      <a href="4teen-contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="4teen-shop.html">Shop</a>
+      <a href="#">FAQs</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="far fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 4TEEN Magazine. All Rights Reserved.</span>
+    <span>Made in <span class="highlight">Tanzania</span>. For the World.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  /* ── Theme ── */
+  const html=document.documentElement,toggleBtn=document.getElementById('themeToggle'),icon=document.getElementById('themeIcon');
+  function applyTheme(t){html.setAttribute('data-theme',t);icon.className=t==='dark'?'fas fa-sun':'fas fa-moon';localStorage.setItem('4teen-theme',t);}
+  applyTheme(localStorage.getItem('4teen-theme')||'dark');
+  toggleBtn.addEventListener('click',()=>applyTheme(html.getAttribute('data-theme')==='dark'?'light':'dark'));
+
+  /* ── Hero Slider ── */
+  const slides=[
+    {bg:'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=1400&q=80',num:'01'},
+    {bg:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1400&q=80',num:'02'},
+    {bg:'https://images.unsplash.com/photo-1516534775068-ba3e7458af70?w=1400&q=80',num:'03'},
+    {bg:'https://images.unsplash.com/photo-1502982720700-bfff97f2ecac?w=1400&q=80',num:'04'}
+  ];
+  let current=0;
+  const bgEl=document.getElementById('heroBg'),numEl=document.getElementById('heroNum'),dots=document.querySelectorAll('.hero-dots span');
+  function goTo(idx){current=idx;bgEl.style.backgroundImage=`url('${slides[idx].bg}')`;numEl.textContent=slides[idx].num;dots.forEach((d,i)=>d.classList.toggle('active',i===idx));}
+  dots.forEach((d,i)=>d.addEventListener('click',()=>goTo(i)));
+  setInterval(()=>goTo((current+1)%slides.length),5000);
+
+  /* ── Newsletter ── */
+  document.getElementById('nlBtn').addEventListener('click',()=>{
+    const input=document.getElementById('nlEmail');
+    if(input.value.includes('@')){input.value='';input.placeholder='✓ Subscribed! Thanks.';setTimeout(()=>{input.placeholder='Enter your email';},3000);}
+    else{input.style.borderColor='var(--red)';setTimeout(()=>{input.style.borderColor='';},1500);}
+  });
+
+  /* ── Scroll Reveal ── */
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});},{threshold:0.12});
+  document.querySelectorAll('.story-card,.interview-card,.band').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(24px)';el.style.transition='opacity .55s ease,transform .55s ease';obs.observe(el);});
+</script>
+</body>
+</html>

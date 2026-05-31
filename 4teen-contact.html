@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>4TEEN Magazine – Contact Us</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root,[data-theme="light"]{
+      --red:#E8130A; --bg:#ffffff; --bg-alt:#f5f5f5; --bg-dark:#0a0a0a;
+      --fg:#0a0a0a; --fg-muted:#666666; --border:#e0e0e0; --border-strong:#0a0a0a;
+      --card-bg:#ffffff; --hero-bg:#111111;
+      --contact-bar-bg:#ffffff; --contact-bar-border:#e0e0e0;
+      --form-bg:#0a0a0a; --form-fg:#ffffff;
+      --form-input-bg:#1e1e1e; --form-input-border:#2e2e2e;
+      --right-bg:#ffffff; --topic-icon:#0a0a0a; --topic-icon-fg:#ffffff;
+      --nl-bg:#0a0a0a; --map-dot:#E8130A;
+    }
+    [data-theme="dark"]{
+      --red:#FF2D23; --bg:#0a0a0a; --bg-alt:#141414; --bg-dark:#000000;
+      --fg:#f0f0f0; --fg-muted:#999999; --border:#2a2a2a; --border-strong:#f0f0f0;
+      --card-bg:#141414; --hero-bg:#000000;
+      --contact-bar-bg:#141414; --contact-bar-border:#2a2a2a;
+      --form-bg:#111111; --form-fg:#f0f0f0;
+      --form-input-bg:#1e1e1e; --form-input-border:#3a3a3a;
+      --right-bg:#141414; --topic-icon:#f0f0f0; --topic-icon-fg:#0a0a0a;
+      --nl-bg:#000000; --map-dot:#FF2D23;
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;transition:background .35s,color .35s;}
+    a{text-decoration:none;color:inherit;}
+    img{display:block;width:100%;}
+
+    /* THEME TOGGLE */
+    .theme-toggle{position:fixed;bottom:30px;right:30px;z-index:9999;width:52px;height:52px;border-radius:50%;background:var(--bg-dark);color:#fff;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.3);transition:background .3s,color .3s,transform .2s;}
+    [data-theme="dark"] .theme-toggle{background:#f0f0f0;color:#0a0a0a;}
+    .theme-toggle:hover{transform:scale(1.1);}
+
+    /* TOP BAR */
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 40px;background:var(--bg);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s;}
+    .topbar .socials a{margin-right:14px;font-size:15px;color:var(--fg);transition:color .2s;}
+    .topbar .socials a:hover{color:var(--red);}
+    .topbar .logo{font-weight:900;font-size:38px;letter-spacing:2px;text-align:center;line-height:1;color:var(--fg);}
+    .topbar .logo span{color:var(--red);}
+    .topbar .logo small{display:block;font-weight:700;font-size:11px;letter-spacing:6px;color:var(--fg);}
+    .topbar .right{display:flex;align-items:center;gap:16px;font-weight:600;font-size:13px;color:var(--fg);}
+
+    /* NAV */
+    nav.main-nav{display:flex;align-items:center;justify-content:center;gap:36px;padding:14px 40px;background:var(--bg);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s;}
+    nav.main-nav a{font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--fg);position:relative;padding-bottom:4px;transition:color .2s;}
+    nav.main-nav a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--red);transition:width .3s;}
+    nav.main-nav a:hover::after,nav.main-nav a.active::after{width:100%;}
+    nav.main-nav a.active{color:var(--red);}
+
+    /* ═══ HERO ═══ */
+    .hero-banner{position:relative;overflow:hidden;min-height:480px;display:grid;grid-template-columns:1fr 1fr;}
+    .hero-img-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=85') center/cover no-repeat;filter:brightness(.35);transition:filter .35s;}
+    [data-theme="dark"] .hero-img-bg{filter:brightness(.2);}
+    .hero-left{position:relative;z-index:2;padding:72px 40px 72px 60px;display:flex;flex-direction:column;justify-content:center;}
+    .hero-label{font-weight:700;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:18px;}
+    .hero-banner h1{font-weight:900;font-size:clamp(40px,6vw,72px);line-height:.88;color:#fff;margin-bottom:0;}
+    .hero-divider{width:52px;height:3px;background:var(--red);margin:20px 0;}
+    .hero-banner p{font-size:15px;color:rgba(255,255,255,.7);line-height:1.75;max-width:380px;margin-bottom:32px;}
+    .btn-hero{display:inline-flex;align-items:center;gap:12px;border:2px solid #fff;color:#fff;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:13px 24px;cursor:pointer;background:transparent;transition:background .2s,color .2s,border-color .2s;}
+    .btn-hero:hover{background:var(--red);border-color:var(--red);}
+
+    /* Hero right panel – 4TEEN office visual text */
+    .hero-right{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:40px 60px 40px 20px;gap:10px;}
+    .hero-tag{font-weight:900;font-size:clamp(28px,4vw,48px);color:rgba(255,255,255,.85);line-height:1;text-transform:uppercase;}
+
+    /* ═══ CONTACT BAR ═══ */
+    .contact-bar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--contact-bar-bg);border-bottom:1px solid var(--contact-bar-border);transition:background .35s,border-color .35s;}
+    .contact-cell{padding:36px 40px;border-right:1px solid var(--contact-bar-border);transition:border-color .35s,background .2s;}
+    .contact-cell:last-child{border-right:none;}
+    .contact-cell:hover{background:var(--bg-alt);}
+    .contact-cell .c-icon{font-size:26px;color:var(--red);margin-bottom:14px;}
+    .contact-cell h4{font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--fg);margin-bottom:10px;}
+    .contact-cell p{font-size:13px;color:var(--fg-muted);line-height:1.7;}
+    .contact-cell a{font-size:13px;color:var(--fg-muted);display:block;transition:color .2s;}
+    .contact-cell a:hover{color:var(--red);}
+    .social-row{display:flex;gap:14px;margin-top:10px;}
+    .social-row a{font-size:18px;color:var(--fg);transition:color .2s;}
+    .social-row a:hover{color:var(--red);}
+
+    /* ═══ FORM + TOPICS ═══ */
+    .form-topics{display:grid;grid-template-columns:1fr 1fr;min-height:600px;}
+
+    /* Form left */
+    .form-col{background:var(--form-bg);padding:60px 52px;transition:background .35s;}
+    .form-col h2{font-weight:900;font-size:clamp(20px,2.5vw,28px);color:var(--form-fg);margin-bottom:6px;}
+    .form-divider{width:48px;height:3px;background:var(--red);margin:12px 0 28px;}
+
+    .form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+    .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+    .form-label{font-weight:700;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);}
+    [data-theme="dark"] .form-label{color:rgba(240,240,240,.45);}
+    .form-input,.form-select,.form-textarea{width:100%;background:var(--form-input-bg);border:1px solid var(--form-input-border);color:var(--form-fg);font-family:'Poppins',sans-serif;font-size:13px;padding:12px 14px;outline:none;transition:border-color .2s;}
+    .form-input::placeholder,.form-textarea::placeholder{color:rgba(255,255,255,.25);}
+    .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--red);}
+    .form-select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+    .form-textarea{resize:vertical;min-height:120px;line-height:1.6;}
+    .form-note{font-size:11px;color:rgba(255,255,255,.35);margin-top:14px;}
+    .form-note a{color:rgba(255,255,255,.55);text-decoration:underline;}
+    .form-note a:hover{color:var(--red);}
+
+    .btn-send{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;border:none;padding:14px 28px;cursor:pointer;transition:background .2s,transform .15s;}
+    .btn-send:hover{background:#c0100a;transform:translateY(-1px);}
+
+    /* Success */
+    .success-msg{display:none;background:#0f3d0f;color:#6fcf6f;border:1px solid #2d7a2d;padding:14px 18px;font-size:13px;font-weight:600;margin-bottom:16px;}
+
+    /* Topics right */
+    .topics-col{background:var(--right-bg);padding:60px 52px;border-left:1px solid var(--border);transition:background .35s,border-color .35s;}
+    .topics-col h2{font-weight:900;font-size:clamp(18px,2.2vw,26px);color:var(--fg);margin-bottom:6px;}
+    .topics-divider{width:48px;height:3px;background:var(--red);margin:12px 0 28px;}
+
+    .topic-item{display:flex;align-items:flex-start;gap:18px;padding:18px 0;border-bottom:1px solid var(--border);transition:border-color .35s;}
+    .topic-item:last-child{border-bottom:none;}
+    .topic-icon{width:46px;height:46px;border-radius:50%;background:var(--topic-icon);color:var(--topic-icon-fg);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:background .35s,color .35s;}
+    .topic-body h4{font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--fg);margin-bottom:4px;}
+    .topic-body p{font-size:13px;color:var(--fg-muted);line-height:1.6;}
+
+    /* ═══ MOVEMENT / NEWSLETTER ═══ */
+    .movement-nl{position:relative;overflow:hidden;min-height:200px;background:var(--nl-bg);display:grid;grid-template-columns:1fr 1fr;align-items:center;transition:background .35s;}
+    .movement-nl::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=70') center/cover no-repeat;filter:brightness(.2);pointer-events:none;}
+    [data-theme="dark"] .movement-nl::before{filter:brightness(.12);}
+    .movement-text{position:relative;z-index:2;padding:52px 60px;}
+    .movement-text h2{font-weight:900;font-size:clamp(26px,4vw,48px);color:#fff;line-height:.9;text-transform:uppercase;margin-bottom:10px;}
+    .movement-text p{font-size:14px;color:rgba(255,255,255,.6);}
+    .movement-form{position:relative;z-index:2;padding:52px 60px;}
+    .movement-form .nl-form{display:flex;}
+    .movement-form .nl-form input{flex:1;border:1px solid rgba(255,255,255,.2);border-right:none;background:rgba(255,255,255,.08);color:#fff;font-family:'Poppins',sans-serif;font-size:13px;padding:14px 18px;outline:none;transition:border-color .2s;}
+    .movement-form .nl-form input::placeholder{color:rgba(255,255,255,.35);}
+    .movement-form .nl-form input:focus{border-color:var(--red);}
+    .movement-form .nl-form button{background:var(--red);color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;border:none;padding:14px 24px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .2s;}
+    .movement-form .nl-form button:hover{background:#c0100a;}
+
+    /* ═══ FOOTER ═══ */
+    footer{padding:60px 60px 30px;border-top:2px solid var(--border-strong);background:var(--bg);transition:background .35s,border-color .35s;}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+    .footer-brand .logo{font-weight:900;font-size:34px;color:var(--fg);}
+    .footer-brand .logo span{color:var(--red);}
+    .footer-brand small{display:block;font-weight:700;font-size:10px;letter-spacing:5px;margin-bottom:14px;color:var(--fg);}
+    .footer-brand p{font-size:13px;color:var(--fg-muted);line-height:1.7;margin-bottom:14px;}
+    .footer-brand .brand-socials{display:flex;gap:12px;}
+    .footer-brand .brand-socials a{font-size:16px;color:var(--fg);transition:color .2s;}
+    .footer-brand .brand-socials a:hover{color:var(--red);}
+    .footer-col h4{font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;color:var(--fg);}
+    .footer-col a{display:block;font-size:13px;color:var(--fg-muted);margin-bottom:8px;transition:color .2s;}
+    .footer-col a:hover{color:var(--red);}
+
+    /* Map placeholder */
+    .map-col h4{font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;color:var(--fg);}
+    .map-col p{font-size:13px;color:var(--fg-muted);margin-bottom:14px;}
+    .map-placeholder{background:var(--bg-alt);border:1px solid var(--border);height:100px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:background .35s,border-color .35s;}
+    .map-placeholder svg{width:100%;height:100%;opacity:.25;}
+    .map-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--map-dot);box-shadow:0 0 0 4px rgba(232,19,10,.3);top:52%;left:62%;}
+
+    .footer-socials{display:flex;gap:16px;margin-top:16px;}
+    .footer-socials a{font-size:16px;color:var(--fg);transition:color .2s;}
+    .footer-socials a:hover{color:var(--red);}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid var(--border);font-weight:700;font-size:12px;color:var(--fg-muted);transition:border-color .35s;}
+    .footer-bottom .highlight{color:var(--red);}
+
+    /* ANIMATIONS */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+    .hero-label{animation:fadeUp .6s ease both;}
+    .hero-banner h1{animation:fadeUp .65s .08s ease both;}
+    .hero-divider{animation:fadeUp .65s .15s ease both;}
+    .hero-banner p{animation:fadeUp .65s .22s ease both;}
+    .btn-hero{animation:fadeUp .65s .3s ease both;}
+
+    /* RESPONSIVE */
+    @media(max-width:992px){
+      .topbar,nav.main-nav,footer{padding-left:20px;padding-right:20px;}
+      nav.main-nav{gap:14px;flex-wrap:wrap;}
+      .hero-banner{grid-template-columns:1fr;}
+      .hero-left{padding:52px 24px;}
+      .hero-right{display:none;}
+      .contact-bar{grid-template-columns:1fr 1fr;}
+      .contact-cell:nth-child(2){border-right:none;}
+      .contact-cell:nth-child(3){border-right:1px solid var(--contact-bar-border);}
+      .form-topics{grid-template-columns:1fr;}
+      .form-col{padding:48px 24px;}
+      .topics-col{padding:48px 24px;border-left:none;border-top:1px solid var(--border);}
+      .movement-nl{grid-template-columns:1fr;}
+      .movement-text,.movement-form{padding:40px 24px;}
+      .footer-top{grid-template-columns:1fr 1fr;}
+      footer{padding:40px 20px 20px;}
+    }
+    @media(max-width:576px){
+      .topbar .logo{font-size:26px;}
+      .contact-bar{grid-template-columns:1fr;}
+      .contact-cell{border-right:none;border-bottom:1px solid var(--contact-bar-border);}
+      .form-row-2{grid-template-columns:1fr;}
+      .footer-top{grid-template-columns:1fr;}
+      .theme-toggle{bottom:20px;right:20px;}
+    }
+  </style>
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle" title="Toggle dark / light mode">
+  <i class="fas fa-moon" id="themeIcon"></i>
+</button>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="socials">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-x-twitter"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="far fa-envelope"></i></a>
+  </div>
+  <div class="logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+  <div class="right">
+    <span><i class="fas fa-location-dot" style="color:var(--red)"></i> DAR ES SALAAM, TANZANIA</span>
+    <a href="#"><i class="fas fa-search"></i></a>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="main-nav">
+  <a href="4teen-magazine.html">HOME</a>
+  <a href="4teen-stories.html">STORIES</a>
+  <a href="4teen-music.html">MUSIC</a>
+  <a href="4teen-culture.html">CULTURE</a>
+  <a href="4teen-art.html">ART</a>
+  <a href="4teen-photography.html">PHOTOGRAPHY</a>
+  <a href="4teen-quickinterview.html">QUICK INTERVIEWS</a>
+  <a href="4teen-issues.html">ISSUES</a>
+  <a href="4teen-about.html">ABOUT</a>
+  <a href="4teen-shop.html">SHOP</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero-banner">
+  <div class="hero-img-bg"></div>
+  <div class="hero-left">
+    <div class="hero-label">CONTACT US</div>
+    <h1>LET'S CONNECT.<br>LET'S CREATE.</h1>
+    <div class="hero-divider"></div>
+    <p>Have a story idea, feedback, partnership opportunity or just want to say hello? We'd love to hear from you.</p>
+    <a href="#contact-form" class="btn-hero">WE'D LOVE TO HEAR FROM YOU <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-tag">STORIES</div>
+    <div class="hero-tag">CULTURE</div>
+    <div class="hero-tag">CREATIVITY</div>
+    <div class="hero-tag">COMMUNITY</div>
+  </div>
+</section>
+
+<!-- CONTACT BAR -->
+<div class="contact-bar">
+  <div class="contact-cell">
+    <div class="c-icon"><i class="far fa-envelope"></i></div>
+    <h4>EMAIL US</h4>
+    <a href="mailto:hello@4teenmagazine.com">hello@4teenmagazine.com</a>
+    <p style="margin-top:6px;">We aim to respond within 24–48 hours.</p>
+  </div>
+  <div class="contact-cell">
+    <div class="c-icon"><i class="fas fa-phone"></i></div>
+    <h4>CALL US</h4>
+    <a href="tel:+255713123456">+255 713 123 456</a>
+    <p style="margin-top:6px;">Mon – Fri: 9AM – 5PM EAT</p>
+  </div>
+  <div class="contact-cell">
+    <div class="c-icon"><i class="fas fa-map-marker-alt"></i></div>
+    <h4>VISIT US</h4>
+    <p>4TEEN Magazine<br>Mikocheni B, Dar es Salaam<br>Tanzania</p>
+  </div>
+  <div class="contact-cell">
+    <div class="c-icon"><i class="fas fa-paper-plane"></i></div>
+    <h4>DM US</h4>
+    <p>Reach out on our social channels. We're active!</p>
+    <div class="social-row">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-x-twitter"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- FORM + TOPICS -->
+<div class="form-topics" id="contact-form">
+
+  <!-- LEFT: FORM -->
+  <div class="form-col">
+    <h2>SEND US A MESSAGE</h2>
+    <div class="form-divider"></div>
+
+    <div id="successMsg" class="success-msg">
+      <i class="fas fa-check-circle"></i> Your message has been sent! We'll get back to you within 24–48 hours.
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label">Full Name <span style="color:var(--red)">*</span></label>
+        <input class="form-input" type="text" id="fullName" placeholder="Your full name"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address <span style="color:var(--red)">*</span></label>
+        <input class="form-input" type="email" id="emailAddr" placeholder="your@email.com"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Subject <span style="color:var(--red)">*</span></label>
+      <select class="form-select" id="subject">
+        <option value="" disabled selected>Select a subject</option>
+        <option>Story Idea or Pitch</option>
+        <option>Partnership Inquiry</option>
+        <option>Advertising</option>
+        <option>Feedback</option>
+        <option>Submissions</option>
+        <option>General Inquiry</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Message <span style="color:var(--red)">*</span></label>
+      <textarea class="form-textarea" id="message" placeholder="Write your message here..."></textarea>
+    </div>
+
+    <button class="btn-send" id="sendBtn">SEND MESSAGE <i class="fas fa-arrow-right"></i></button>
+    <p class="form-note">By submitting this form, you agree to our <a href="#">Privacy Policy</a>.</p>
+  </div>
+
+  <!-- RIGHT: TOPICS -->
+  <div class="topics-col">
+    <h2>WE'D LOVE TO HEAR ABOUT</h2>
+    <div class="topics-divider"></div>
+
+    <div class="topic-item">
+      <div class="topic-icon"><i class="fas fa-lightbulb"></i></div>
+      <div class="topic-body">
+        <h4>STORY IDEAS</h4>
+        <p>Got an idea for a story or feature? Pitch it to us.</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-icon"><i class="fas fa-handshake"></i></div>
+      <div class="topic-body">
+        <h4>PARTNERSHIPS</h4>
+        <p>Interested in working together? Let's build something impactful.</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-icon"><i class="fas fa-bullhorn"></i></div>
+      <div class="topic-body">
+        <h4>ADVERTISING</h4>
+        <p>Promote your brand and reach a culture-driven audience.</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-icon"><i class="fas fa-comment-dots"></i></div>
+      <div class="topic-body">
+        <h4>FEEDBACK</h4>
+        <p>We value your feedback. Help us grow and do better.</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-icon"><i class="fas fa-users"></i></div>
+      <div class="topic-body">
+        <h4>GENERAL INQUIRIES</h4>
+        <p>Any other questions? We're here to help.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MOVEMENT / NEWSLETTER -->
+<div class="movement-nl">
+  <div class="movement-text">
+    <h2>BE PART OF<br>THE MOVEMENT.</h2>
+    <p>Stay connected and never miss a story.</p>
+  </div>
+  <div class="movement-form">
+    <div class="nl-form">
+      <input type="email" id="nlEmail" placeholder="Enter your email"/>
+      <button id="nlBtn">SUBSCRIBE <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo"><span>4</span>TEEN<small>MAGAZINE</small></div>
+      <p>A platform for African youth culture, creativity, and bold expression.<br>Based in Tanzania.</p>
+      <div class="brand-socials">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="far fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="4teen-stories.html">Stories</a>
+      <a href="4teen-music.html">Music</a>
+      <a href="4teen-culture.html">Culture</a>
+      <a href="#">Art</a>
+      <a href="4teen-photography.html">Photography</a>
+      <a href="4teen-quickinterview.html">Quick Interviews</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="4teen-about.html">About Us</a>
+      <a href="#">Our Team</a>
+      <a href="4teen-submissions.html">Submissions</a>
+      <a href="4teen-advertise.html">Advertise</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">FAQs</a>
+      <a href="#">Shipping &amp; Delivery</a>
+      <a href="#">Returns &amp; Exchanges</a>
+      <a href="#">Terms &amp; Conditions</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+    <div class="footer-col map-col">
+      <h4>Location</h4>
+      <p>Dar es Salaam, Tanzania</p>
+      <div class="map-placeholder">
+        <!-- Simple dot world map SVG -->
+        <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+          <text x="10" y="55" font-size="8" fill="currentColor" opacity=".4" font-family="monospace">
+            · · · · · · ·
+          </text>
+          <!-- Africa rough outline -->
+          <path d="M95 20 L110 22 L118 32 L120 50 L112 70 L100 78 L88 70 L82 55 L84 38 Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".4"/>
+        </svg>
+        <div class="map-dot"></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 4TEEN Magazine. All Rights Reserved.</span>
+    <span>Made in <span class="highlight">Tanzania</span>. For the World.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  /* ── Theme ── */
+  const html=document.documentElement,toggleBtn=document.getElementById('themeToggle'),icon=document.getElementById('themeIcon');
+  function applyTheme(t){html.setAttribute('data-theme',t);icon.className=t==='dark'?'fas fa-sun':'fas fa-moon';localStorage.setItem('4teen-theme',t);}
+  applyTheme(localStorage.getItem('4teen-theme')||'dark');
+  toggleBtn.addEventListener('click',()=>applyTheme(html.getAttribute('data-theme')==='dark'?'light':'dark'));
+
+  /* ── Form ── */
+  document.getElementById('sendBtn').addEventListener('click',()=>{
+    const name=document.getElementById('fullName').value.trim();
+    const email=document.getElementById('emailAddr').value.trim();
+    const subject=document.getElementById('subject').value;
+    const message=document.getElementById('message').value.trim();
+
+    // Highlight errors
+    [['fullName',!!name],['emailAddr',!!(email&&email.includes('@'))],['message',!!message]].forEach(([id,ok])=>{
+      document.getElementById(id).style.borderColor=ok?'var(--form-input-border)':'var(--red)';
+    });
+    document.getElementById('subject').style.borderColor=subject?'var(--form-input-border)':'var(--red)';
+
+    if(!name||!email||!email.includes('@')||!subject||!message) return;
+
+    const btn=document.getElementById('sendBtn');
+    btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> SENDING...';
+    btn.disabled=true;
+
+    setTimeout(()=>{
+      document.getElementById('successMsg').style.display='block';
+      btn.innerHTML='<i class="fas fa-check"></i> MESSAGE SENT!';
+      btn.style.background='#2d7a2d';
+      document.getElementById('fullName').value='';
+      document.getElementById('emailAddr').value='';
+      document.getElementById('subject').selectedIndex=0;
+      document.getElementById('message').value='';
+      document.getElementById('contact-form').scrollIntoView({behavior:'smooth'});
+    },1400);
+  });
+
+  /* ── Newsletter ── */
+  document.getElementById('nlBtn').addEventListener('click',()=>{
+    const input=document.getElementById('nlEmail');
+    if(input.value.includes('@')){
+      input.value='';input.placeholder="✓ You're subscribed!";
+      setTimeout(()=>{input.placeholder='Enter your email';},3000);
+    } else {
+      input.style.borderColor='var(--red)';
+      setTimeout(()=>{input.style.borderColor='';},1500);
+    }
+  });
+
+  /* ── Scroll Reveal ── */
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';obs.unobserve(e.target);}});
+  },{threshold:0.08});
+  document.querySelectorAll('.contact-cell,.topic-item').forEach(el=>{
+    el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .5s ease,transform .5s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
